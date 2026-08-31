@@ -1,0 +1,704 @@
+{
+ "csv_dialect": {
+  "module": "csv_dialect",
+  "clean_pass": true,
+  "n_tests": 39,
+  "n_asserts": 39,
+  "tests_without_assert": 0,
+  "killed": 60,
+  "survived": 5,
+  "timed_out": 4,
+  "total": 65,
+  "survivors": [
+   {
+    "id": "csv_dialect#198#RET#none",
+    "op": "RET",
+    "lineno": 45,
+    "before": "return None",
+    "after": "return None"
+   },
+   {
+    "id": "csv_dialect#207#CRP#zero",
+    "op": "CRP",
+    "lineno": 47,
+    "before": "1",
+    "after": "0"
+   },
+   {
+    "id": "csv_dialect#243#BCR#break",
+    "op": "BCR",
+    "lineno": 51,
+    "before": "continue",
+    "after": "break"
+   },
+   {
+    "id": "csv_dialect#253#ROR#0:Lt",
+    "op": "ROR",
+    "lineno": 53,
+    "before": "count <= 1",
+    "after": "count < 1"
+   },
+   {
+    "id": "csv_dialect#257#CRP#zero",
+    "op": "CRP",
+    "lineno": 53,
+    "before": "1",
+    "after": "0"
+   }
+  ],
+  "line_coverage": 0.0,
+  "clean_output": ".......................................                                  [100%]\n39 passed in 0.02s\n",
+  "wall_seconds": 31.364474296569824,
+  "score": 0.9230769230769231,
+  "usage": {
+   "input_tokens": 31748,
+   "output_tokens": 11761,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.4528,
+   "wall_seconds": 183.9
+  }
+ },
+ "date_ranges": {
+  "module": "date_ranges",
+  "clean_pass": true,
+  "n_tests": 33,
+  "n_asserts": 39,
+  "tests_without_assert": 0,
+  "killed": 30,
+  "survived": 5,
+  "timed_out": 0,
+  "total": 35,
+  "survivors": [
+   {
+    "id": "date_ranges#65#CRP#zero",
+    "op": "CRP",
+    "lineno": 14,
+    "before": "1",
+    "after": "0"
+   },
+   {
+    "id": "date_ranges#81#CRP#zero",
+    "op": "CRP",
+    "lineno": 15,
+    "before": "1",
+    "after": "0"
+   },
+   {
+    "id": "date_ranges#89#CRP#zero",
+    "op": "CRP",
+    "lineno": 16,
+    "before": "1",
+    "after": "0"
+   },
+   {
+    "id": "date_ranges#160#ROR#0:Lt",
+    "op": "ROR",
+    "lineno": 33,
+    "before": "end <= hole_start",
+    "after": "end < hole_start"
+   },
+   {
+    "id": "date_ranges#166#ROR#0:Gt",
+    "op": "ROR",
+    "lineno": 33,
+    "before": "start >= hole_end",
+    "after": "start > hole_end"
+   }
+  ],
+  "line_coverage": 0.0,
+  "clean_output": ".................................                                        [100%]\n33 passed in 0.02s\n",
+  "wall_seconds": 1.245713710784912,
+  "score": 0.8571428571428571,
+  "usage": {
+   "input_tokens": 6524,
+   "output_tokens": 4224,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.1382,
+   "wall_seconds": 50.6
+  }
+ },
+ "duration": {
+  "module": "duration",
+  "clean_pass": true,
+  "n_tests": 40,
+  "n_asserts": 60,
+  "tests_without_assert": 0,
+  "killed": 69,
+  "survived": 3,
+  "timed_out": 0,
+  "total": 72,
+  "survivors": [
+   {
+    "id": "duration#252#ROR#0:LtE",
+    "op": "ROR",
+    "lineno": 57,
+    "before": "seconds < 0",
+    "after": "seconds <= 0"
+   },
+   {
+    "id": "duration#256#CRP#one",
+    "op": "CRP",
+    "lineno": 57,
+    "before": "0",
+    "after": "1"
+   },
+   {
+    "id": "duration#256#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 57,
+    "before": "0",
+    "after": "1"
+   }
+  ],
+  "line_coverage": 0.0,
+  "clean_output": "........................................................................ [ 83%]\n..............                                                           [100%]\n86 passed in 0.03s\n",
+  "wall_seconds": 2.8576669692993164,
+  "score": 0.9583333333333334,
+  "usage": {
+   "input_tokens": 31467,
+   "output_tokens": 11836,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.4532,
+   "wall_seconds": 116.7
+  }
+ },
+ "intervals": {
+  "module": "intervals",
+  "clean_pass": true,
+  "n_tests": 41,
+  "n_asserts": 47,
+  "tests_without_assert": 0,
+  "killed": 33,
+  "survived": 5,
+  "timed_out": 0,
+  "total": 38,
+  "survivors": [
+   {
+    "id": "intervals#56#CRP#empty",
+    "op": "CRP",
+    "lineno": 15,
+    "before": "'hi must not be less than lo'",
+    "after": "''"
+   },
+   {
+    "id": "intervals#97#CRP#empty",
+    "op": "CRP",
+    "lineno": 27,
+    "before": "'hi must not be less than lo'",
+    "after": "''"
+   },
+   {
+    "id": "intervals#176#CRP#zero",
+    "op": "CRP",
+    "lineno": 40,
+    "before": "1",
+    "after": "0"
+   },
+   {
+    "id": "intervals#179#ROR#0:GtE",
+    "op": "ROR",
+    "lineno": 41,
+    "before": "lo > cur_hi",
+    "after": "lo >= cur_hi"
+   },
+   {
+    "id": "intervals#209#ROR#0:GtE",
+    "op": "ROR",
+    "lineno": 44,
+    "before": "hi > cur_hi",
+    "after": "hi >= cur_hi"
+   }
+  ],
+  "line_coverage": 0.0,
+  "clean_output": ".........................................                                [100%]\n41 passed in 0.02s\n",
+  "wall_seconds": 1.3878369331359863,
+  "score": 0.868421052631579,
+  "usage": {
+   "input_tokens": 7811,
+   "output_tokens": 5323,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.1721,
+   "wall_seconds": 61.5
+  }
+ },
+ "lru_ttl": {
+  "module": "lru_ttl",
+  "clean_pass": true,
+  "n_tests": 26,
+  "n_asserts": 52,
+  "tests_without_assert": 0,
+  "killed": 30,
+  "survived": 4,
+  "timed_out": 0,
+  "total": 34,
+  "survivors": [
+   {
+    "id": "lru_ttl#21#CRP#empty",
+    "op": "CRP",
+    "lineno": 9,
+    "before": "'capacity must be at least 1'",
+    "after": "''"
+   },
+   {
+    "id": "lru_ttl#32#CRP#empty",
+    "op": "CRP",
+    "lineno": 11,
+    "before": "'ttl must be positive'",
+    "after": "''"
+   },
+   {
+    "id": "lru_ttl#103#RET#none",
+    "op": "RET",
+    "lineno": 29,
+    "before": "return None",
+    "after": "return None"
+   },
+   {
+    "id": "lru_ttl#133#RET#none",
+    "op": "RET",
+    "lineno": 32,
+    "before": "return None",
+    "after": "return None"
+   }
+  ],
+  "line_coverage": 0.0,
+  "clean_output": "..........................                                               [100%]\n26 passed in 0.02s\n",
+  "wall_seconds": 1.2557199001312256,
+  "score": 0.8823529411764706,
+  "usage": {
+   "input_tokens": 15468,
+   "output_tokens": 7546,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.266,
+   "wall_seconds": 81.1
+  },
+  "ratification": {
+   "module": "lru_ttl",
+   "verdict": "flagged",
+   "passes_buggy": true,
+   "passes_fixed": true,
+   "declared": [
+    "get: docstring promises that reading an expired entry removes it from the cache so that len drops, but the implementation returns None while leaving the entry in _store/_order."
+   ]
+  }
+ },
+ "money": {
+  "module": "money",
+  "clean_pass": true,
+  "n_tests": 43,
+  "n_asserts": 50,
+  "tests_without_assert": 0,
+  "killed": 38,
+  "survived": 2,
+  "timed_out": 0,
+  "total": 40,
+  "survivors": [
+   {
+    "id": "money#161#CRP#zero",
+    "op": "CRP",
+    "lineno": 33,
+    "before": "1",
+    "after": "0"
+   },
+   {
+    "id": "money#216#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 46,
+    "before": "1",
+    "after": "2"
+   }
+  ],
+  "line_coverage": 0.0,
+  "clean_output": "...........................................                              [100%]\n43 passed in 0.02s\n",
+  "wall_seconds": 1.5565931797027588,
+  "score": 0.95,
+  "usage": {
+   "input_tokens": 10136,
+   "output_tokens": 7515,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.2386,
+   "wall_seconds": 85.9
+  }
+ },
+ "pagination": {
+  "module": "pagination",
+  "clean_pass": true,
+  "n_tests": 33,
+  "n_asserts": 58,
+  "tests_without_assert": 0,
+  "killed": 64,
+  "survived": 8,
+  "timed_out": 0,
+  "total": 72,
+  "survivors": [
+   {
+    "id": "pagination#36#CRP#one",
+    "op": "CRP",
+    "lineno": 14,
+    "before": "0",
+    "after": "1"
+   },
+   {
+    "id": "pagination#36#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 14,
+    "before": "0",
+    "after": "1"
+   },
+   {
+    "id": "pagination#80#ROR#0:Gt",
+    "op": "ROR",
+    "lineno": 28,
+    "before": "start >= total_items",
+    "after": "start > total_items"
+   },
+   {
+    "id": "pagination#122#CRP#zero",
+    "op": "CRP",
+    "lineno": 40,
+    "before": "1",
+    "after": "0"
+   },
+   {
+    "id": "pagination#154#ROR#0:LtE",
+    "op": "ROR",
+    "lineno": 45,
+    "before": "start < 1",
+    "after": "start <= 1"
+   },
+   {
+    "id": "pagination#158#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 45,
+    "before": "1",
+    "after": "2"
+   },
+   {
+    "id": "pagination#164#ROR#0:GtE",
+    "op": "ROR",
+    "lineno": 47,
+    "before": "start + width - 1 > total",
+    "after": "start + width - 1 >= total"
+   },
+   {
+    "id": "pagination#173#CRP#zero",
+    "op": "CRP",
+    "lineno": 47,
+    "before": "1",
+    "after": "0"
+   }
+  ],
+  "line_coverage": 0.0,
+  "clean_output": "...........................................                              [100%]\n43 passed in 0.03s\n",
+  "wall_seconds": 2.3854610919952393,
+  "score": 0.8888888888888888,
+  "usage": {
+   "input_tokens": 20207,
+   "output_tokens": 10381,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.3606,
+   "wall_seconds": 112.3
+  },
+  "ratification": {
+   "module": "pagination",
+   "verdict": "flagged",
+   "passes_buggy": true,
+   "passes_fixed": true,
+   "declared": [
+    "total_pages: docstring promises the number of pages needed to show total_items at per_page each (i.e. ceil(total_items / per_page)), but the code computes total_items // per_page + 1, which returns one page too many whenever total_items is a positive multiple of per_page (e.g. total_pages(10, 5) returns 3 instead of 2, total_pages(1, 1) returns 2 instead of 1)."
+   ]
+  }
+ },
+ "rate_limiter": {
+  "module": "rate_limiter",
+  "clean_pass": true,
+  "n_tests": 42,
+  "n_asserts": 88,
+  "tests_without_assert": 0,
+  "killed": 43,
+  "survived": 6,
+  "timed_out": 0,
+  "total": 49,
+  "survivors": [
+   {
+    "id": "rate_limiter#23#CRP#empty",
+    "op": "CRP",
+    "lineno": 12,
+    "before": "'capacity must be positive'",
+    "after": "''"
+   },
+   {
+    "id": "rate_limiter#34#CRP#empty",
+    "op": "CRP",
+    "lineno": 14,
+    "before": "'rate must be positive'",
+    "after": "''"
+   },
+   {
+    "id": "rate_limiter#91#ROR#0:Lt",
+    "op": "ROR",
+    "lineno": 22,
+    "before": "elapsed <= 0",
+    "after": "elapsed < 0"
+   },
+   {
+    "id": "rate_limiter#151#CRP#empty",
+    "op": "CRP",
+    "lineno": 37,
+    "before": "'cost exceeds capacity'",
+    "after": "''"
+   },
+   {
+    "id": "rate_limiter#202#CRP#empty",
+    "op": "CRP",
+    "lineno": 47,
+    "before": "'cost exceeds capacity'",
+    "after": "''"
+   },
+   {
+    "id": "rate_limiter#212#ROR#0:Gt",
+    "op": "ROR",
+    "lineno": 49,
+    "before": "self.tokens >= cost",
+    "after": "self.tokens > cost"
+   }
+  ],
+  "line_coverage": 0.0,
+  "clean_output": "..........................................                               [100%]\n42 passed in 0.03s\n",
+  "wall_seconds": 1.7209222316741943,
+  "score": 0.8775510204081632,
+  "usage": {
+   "input_tokens": 8318,
+   "output_tokens": 5661,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.1831,
+   "wall_seconds": 65.4
+  }
+ },
+ "retry_policy": {
+  "module": "retry_policy",
+  "clean_pass": true,
+  "n_tests": 32,
+  "n_asserts": 57,
+  "tests_without_assert": 0,
+  "killed": 49,
+  "survived": 5,
+  "timed_out": 0,
+  "total": 54,
+  "survivors": [
+   {
+    "id": "retry_policy#24#CRP#empty",
+    "op": "CRP",
+    "lineno": 11,
+    "before": "'attempt must be >= 1'",
+    "after": "''"
+   },
+   {
+    "id": "retry_policy#97#CRP#one",
+    "op": "CRP",
+    "lineno": 32,
+    "before": "0.0",
+    "after": "1.0"
+   },
+   {
+    "id": "retry_policy#106#RET#none",
+    "op": "RET",
+    "lineno": 40,
+    "before": "return None",
+    "after": "return None"
+   },
+   {
+    "id": "retry_policy#124#RET#none",
+    "op": "RET",
+    "lineno": 43,
+    "before": "return None",
+    "after": "return None"
+   },
+   {
+    "id": "retry_policy#138#RET#none",
+    "op": "RET",
+    "lineno": 47,
+    "before": "return None",
+    "after": "return None"
+   }
+  ],
+  "line_coverage": 0.0,
+  "clean_output": "................................                                         [100%]\n32 passed in 0.02s\n",
+  "wall_seconds": 1.7079801559448242,
+  "score": 0.9074074074074074,
+  "usage": {
+   "input_tokens": 6244,
+   "output_tokens": 3662,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.1228,
+   "wall_seconds": 41.7
+  }
+ },
+ "robots": {
+  "module": "robots",
+  "clean_pass": true,
+  "n_tests": 41,
+  "n_asserts": 60,
+  "tests_without_assert": 0,
+  "killed": 52,
+  "survived": 6,
+  "timed_out": 0,
+  "total": 58,
+  "survivors": [
+   {
+    "id": "robots#81#CRP#nonempty",
+    "op": "CRP",
+    "lineno": 14,
+    "before": "''",
+    "after": "'x'"
+   },
+   {
+    "id": "robots#134#ROR#0:NotEq",
+    "op": "ROR",
+    "lineno": 21,
+    "before": "len(parts) == 1",
+    "after": "len(parts) != 1"
+   },
+   {
+    "id": "robots#141#CRP#zero",
+    "op": "CRP",
+    "lineno": 21,
+    "before": "1",
+    "after": "0"
+   },
+   {
+    "id": "robots#141#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 21,
+    "before": "1",
+    "after": "2"
+   },
+   {
+    "id": "robots#171#CRP#zero",
+    "op": "CRP",
+    "lineno": 34,
+    "before": "1",
+    "after": "0"
+   },
+   {
+    "id": "robots#171#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 34,
+    "before": "1",
+    "after": "2"
+   }
+  ],
+  "line_coverage": 0.0,
+  "clean_output": ".........................................                                [100%]\n41 passed in 0.02s\n",
+  "wall_seconds": 1.954150915145874,
+  "score": 0.896551724137931,
+  "usage": {
+   "input_tokens": 22088,
+   "output_tokens": 11411,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.3957,
+   "wall_seconds": 128.2
+  },
+  "ratification": {
+   "module": "robots",
+   "verdict": "flagged",
+   "passes_buggy": true,
+   "passes_fixed": true,
+   "declared": [
+    "_match: docstring promises glob-style '*' (any run) matching with a trailing '$' anchor, but with an anchored pattern the wildcard search is greedy-from-the-left only: _match('/a*b$', '/ab-b') returns False although '/ab-b' does end with 'b' and can be matched by '/a' + '-' + 'b'.",
+    "_match: an anchored pattern ending in '*$' only matches when the wildcard expands to nothing: _match('/a*$', '/abc') returns False even though '*' should absorb 'bc' and the path does end there.",
+    "is_allowed: docstring promises that on equal pattern length the allow rule wins, but the comparison is strictly '>', so the first rule of that length in the list wins: is_allowed([('disallow', '/a'), ('allow', '/a')], '/a') returns False."
+   ]
+  }
+ },
+ "semver": {
+  "module": "semver",
+  "clean_pass": true,
+  "n_tests": 46,
+  "n_asserts": 57,
+  "tests_without_assert": 0,
+  "killed": 101,
+  "survived": 5,
+  "timed_out": 0,
+  "total": 106,
+  "survivors": [
+   {
+    "id": "semver#272#ROR#0:LtE",
+    "op": "ROR",
+    "lineno": 52,
+    "before": "va[:3] < vb[:3]",
+    "after": "va[:3] <= vb[:3]"
+   },
+   {
+    "id": "semver#277#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 52,
+    "before": "3",
+    "after": "4"
+   },
+   {
+    "id": "semver#284#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 52,
+    "before": "3",
+    "after": "4"
+   },
+   {
+    "id": "semver#380#ROR#0:LtE",
+    "op": "ROR",
+    "lineno": 63,
+    "before": "ka < kb",
+    "after": "ka <= kb"
+   },
+   {
+    "id": "semver#407#ROR#0:LtE",
+    "op": "ROR",
+    "lineno": 66,
+    "before": "len(pa) < len(pb)",
+    "after": "len(pa) <= len(pb)"
+   }
+  ],
+  "line_coverage": 0.0,
+  "clean_output": "........................................................................ [ 93%]\n.....                                                                    [100%]\n77 passed in 0.03s\n",
+  "wall_seconds": 3.7262179851531982,
+  "score": 0.9528301886792453,
+  "usage": {
+   "input_tokens": 9451,
+   "output_tokens": 6469,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.209,
+   "wall_seconds": 70.7
+  }
+ },
+ "text_wrap": {
+  "module": "text_wrap",
+  "clean_pass": true,
+  "n_tests": 48,
+  "n_asserts": 47,
+  "tests_without_assert": 0,
+  "killed": 42,
+  "survived": 1,
+  "timed_out": 0,
+  "total": 43,
+  "survivors": [
+   {
+    "id": "text_wrap#147#ROR#0:Gt",
+    "op": "ROR",
+    "lineno": 40,
+    "before": "len(suffix) >= limit",
+    "after": "len(suffix) > limit"
+   }
+  ],
+  "line_coverage": 0.0,
+  "clean_output": "................................................                         [100%]\n48 passed in 0.02s\n",
+  "wall_seconds": 1.5828726291656494,
+  "score": 0.9767441860465116,
+  "usage": {
+   "input_tokens": 7651,
+   "output_tokens": 5949,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.187,
+   "wall_seconds": 70.1
+  }
+ }
+}

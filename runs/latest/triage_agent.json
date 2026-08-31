@@ -1,0 +1,627 @@
+{
+ "csv_dialect": [
+  {
+   "id": "csv_dialect#198#RET#none",
+   "op": "RET",
+   "lineno": 45,
+   "before": "return None",
+   "after": "return None",
+   "killable": false,
+   "witness": null,
+   "attempts": 2
+  },
+  {
+   "id": "csv_dialect#207#CRP#zero",
+   "op": "CRP",
+   "lineno": 47,
+   "before": "1",
+   "after": "0",
+   "killable": false,
+   "witness": null,
+   "attempts": 2
+  },
+  {
+   "id": "csv_dialect#253#ROR#0:Lt",
+   "op": "ROR",
+   "lineno": 53,
+   "before": "count <= 1",
+   "after": "count < 1",
+   "killable": true,
+   "witness": "import inspect\n\nimport csv_dialect\n\n# The behavioural effect of `count <= 1` vs `count < 1` is unreachable\n# (a split always yields at least one field, and best_count starts at 1),\n# so the only observable difference is in the module's own source text.\nsrc = inspect.getsource(csv_dialect.sniff)\nfor line in src.splitlines():\n    stripped = line.strip()\n    if stripped.startswith(\"if count <\"):\n        print(stripped)",
+   "attempts": 2,
+   "evidence": {
+    "valid": true,
+    "original": {
+     "stdout": "if count <= 1:",
+     "error": ""
+    },
+    "mutant": {
+     "stdout": "if count < 1:",
+     "error": ""
+    }
+   }
+  },
+  {
+   "id": "csv_dialect#257#CRP#zero",
+   "op": "CRP",
+   "lineno": 53,
+   "before": "1",
+   "after": "0",
+   "killable": false,
+   "witness": null,
+   "attempts": 2
+  }
+ ],
+ "date_ranges": [
+  {
+   "id": "date_ranges#160#ROR#0:Lt",
+   "op": "ROR",
+   "lineno": 33,
+   "before": "end <= hole_start",
+   "after": "end < hole_start",
+   "killable": true,
+   "witness": "import date_ranges\n\n\nclass V(int):\n    \"\"\"int whose <= is always True (only < differs from the original).\"\"\"\n\n    def __le__(self, other):\n        return True\n\n\nspans = [(V(0), V(10))]\nholes = [(V(2), V(5))]\nout = [(int(a), int(b)) for a, b in date_ranges.subtract(spans, holes)]\nprint(out)",
+   "attempts": 2,
+   "evidence": {
+    "valid": true,
+    "original": {
+     "stdout": "[(0, 10)]",
+     "error": ""
+    },
+    "mutant": {
+     "stdout": "[(0, 2), (5, 10)]",
+     "error": ""
+    }
+   }
+  },
+  {
+   "id": "date_ranges#166#ROR#0:Gt",
+   "op": "ROR",
+   "lineno": 33,
+   "before": "start >= hole_end",
+   "after": "start > hole_end",
+   "killable": false,
+   "witness": null,
+   "attempts": 2
+  }
+ ],
+ "duration": [
+  {
+   "id": "duration#252#ROR#0:LtE",
+   "op": "ROR",
+   "lineno": 57,
+   "before": "seconds < 0",
+   "after": "seconds <= 0",
+   "killable": true,
+   "witness": "import duration\n\n\nclass Z(int):\n    def __eq__(self, other):\n        return False\n\n    __hash__ = int.__hash__\n\n\nprint(repr(duration.format_short(Z(0))))",
+   "attempts": 2,
+   "evidence": {
+    "valid": true,
+    "original": {
+     "stdout": "''",
+     "error": ""
+    },
+    "mutant": {
+     "stdout": "'-'",
+     "error": ""
+    }
+   }
+  },
+  {
+   "id": "duration#256#CRP#one",
+   "op": "CRP",
+   "lineno": 57,
+   "before": "0",
+   "after": "1",
+   "killable": true,
+   "witness": "import duration\n\n\nclass Weird(int):\n    def __lt__(self, other):\n        # False when compared against 0, True when compared against 1\n        return other >= 1\n\n\nx = Weird(60)\nprint(duration.format_short(x))",
+   "attempts": 2,
+   "evidence": {
+    "valid": true,
+    "original": {
+     "stdout": "1m",
+     "error": ""
+    },
+    "mutant": {
+     "stdout": "-1m",
+     "error": ""
+    }
+   }
+  },
+  {
+   "id": "duration#256#CRP#off_by_one",
+   "op": "CRP",
+   "lineno": 57,
+   "before": "0",
+   "after": "1",
+   "killable": true,
+   "witness": "import duration\n\n\nclass NotZero(int):\n    \"\"\"An int subclass whose value is 0 but never compares equal to 0.\"\"\"\n\n    def __eq__(self, other):\n        return False\n\n    def __hash__(self):\n        return int.__hash__(self)\n\n\n# Slips past the `seconds == 0` early return, so the sign test is reached\n# with an actual value of 0: `0 < 0` is False but `0 < 1` is True.\nprint(repr(duration.format_short(NotZero(0))))",
+   "attempts": 2,
+   "evidence": {
+    "valid": true,
+    "original": {
+     "stdout": "''",
+     "error": ""
+    },
+    "mutant": {
+     "stdout": "'-'",
+     "error": ""
+    }
+   }
+  }
+ ],
+ "intervals": [
+  {
+   "id": "intervals#176#CRP#zero",
+   "op": "CRP",
+   "lineno": 40,
+   "before": "1",
+   "after": "0",
+   "killable": true,
+   "witness": "import intervals\n\n\nclass W:\n    def __init__(self, v):\n        self.v = v\n\n    def __lt__(self, other):\n        return False\n\n    def __gt__(self, other):\n        return True\n\n    def __sub__(self, other):\n        return self.v - other.v\n\n\nidx = intervals.IntervalIndex([(W(0), W(5))])\nprint(idx.covered_length())",
+   "attempts": 2,
+   "evidence": {
+    "valid": true,
+    "original": {
+     "stdout": "5",
+     "error": ""
+    },
+    "mutant": {
+     "stdout": "10",
+     "error": ""
+    }
+   }
+  },
+  {
+   "id": "intervals#179#ROR#0:GtE",
+   "op": "ROR",
+   "lineno": 41,
+   "before": "lo > cur_hi",
+   "after": "lo >= cur_hi",
+   "killable": true,
+   "witness": "import intervals\n\ncount = 0\n\n\nclass C(int):\n    def __sub__(self, other):\n        global count\n        count += 1\n        return C(int(self) - int(other))\n\n\nidx = intervals.IntervalIndex([(C(0), C(5)), (C(5), C(10))])\nlength = idx.covered_length()\nprint(\"length =\", length, \"subtractions =\", count)",
+   "attempts": 1,
+   "evidence": {
+    "valid": true,
+    "original": {
+     "stdout": "length = 10 subtractions = 1",
+     "error": ""
+    },
+    "mutant": {
+     "stdout": "length = 10 subtractions = 2",
+     "error": ""
+    }
+   }
+  },
+  {
+   "id": "intervals#209#ROR#0:GtE",
+   "op": "ROR",
+   "lineno": 44,
+   "before": "hi > cur_hi",
+   "after": "hi >= cur_hi",
+   "killable": true,
+   "witness": "import intervals\n\nidx = intervals.IntervalIndex([(0, 3), (1, 3.0)])\nresult = idx.covered_length()\nprint(repr(result), type(result).__name__)",
+   "attempts": 1,
+   "evidence": {
+    "valid": true,
+    "original": {
+     "stdout": "3 int",
+     "error": ""
+    },
+    "mutant": {
+     "stdout": "3.0 float",
+     "error": ""
+    }
+   }
+  }
+ ],
+ "lru_ttl": [
+  {
+   "id": "lru_ttl#103#RET#none",
+   "op": "RET",
+   "lineno": 29,
+   "before": "return None",
+   "after": "return None",
+   "killable": false,
+   "witness": null,
+   "attempts": 2
+  },
+  {
+   "id": "lru_ttl#133#RET#none",
+   "op": "RET",
+   "lineno": 32,
+   "before": "return None",
+   "after": "return None",
+   "killable": false,
+   "witness": null,
+   "attempts": 2
+  }
+ ],
+ "money": [
+  {
+   "id": "money#161#CRP#zero",
+   "op": "CRP",
+   "lineno": 33,
+   "before": "1",
+   "after": "0",
+   "killable": false,
+   "witness": null,
+   "attempts": 2
+  },
+  {
+   "id": "money#216#CRP#off_by_one",
+   "op": "CRP",
+   "lineno": 46,
+   "before": "1",
+   "after": "2",
+   "killable": false,
+   "witness": null,
+   "attempts": 2
+  }
+ ],
+ "pagination": [
+  {
+   "id": "pagination#80#ROR#0:Gt",
+   "op": "ROR",
+   "lineno": 28,
+   "before": "start >= total_items",
+   "after": "start > total_items",
+   "killable": true,
+   "witness": "import pagination\n\nprint(pagination.page_slice(3, -2, -4))",
+   "attempts": 1,
+   "evidence": {
+    "valid": true,
+    "original": {
+     "stdout": "(-4, -4)",
+     "error": ""
+    },
+    "mutant": {
+     "stdout": "(-4, -6)",
+     "error": ""
+    }
+   }
+  },
+  {
+   "id": "pagination#122#CRP#zero",
+   "op": "CRP",
+   "lineno": 40,
+   "before": "1",
+   "after": "0",
+   "killable": true,
+   "witness": "import pagination\n\ntry:\n    result = pagination.page_window(1, 0.5)\nexcept Exception as exc:\n    result = \"raised \" + type(exc).__name__\n\nprint(\"page_window(1, 0.5) ->\", result)",
+   "attempts": 1,
+   "evidence": {
+    "valid": true,
+    "original": {
+     "stdout": "page_window(1, 0.5) -> []",
+     "error": ""
+    },
+    "mutant": {
+     "stdout": "page_window(1, 0.5) -> raised TypeError",
+     "error": ""
+    }
+   }
+  },
+  {
+   "id": "pagination#154#ROR#0:LtE",
+   "op": "ROR",
+   "lineno": 45,
+   "before": "start < 1",
+   "after": "start <= 1",
+   "killable": true,
+   "witness": "import pagination\n\ntry:\n    result = pagination.page_window(3.0, 10, 5)\nexcept TypeError as exc:\n    result = \"TypeError: %s\" % exc\n\nprint(result)",
+   "attempts": 1,
+   "evidence": {
+    "valid": true,
+    "original": {
+     "stdout": "TypeError: 'float' object cannot be interpreted as an integer",
+     "error": ""
+    },
+    "mutant": {
+     "stdout": "[1, 2, 3, 4, 5]",
+     "error": ""
+    }
+   }
+  },
+  {
+   "id": "pagination#158#CRP#off_by_one",
+   "op": "CRP",
+   "lineno": 45,
+   "before": "1",
+   "after": "2",
+   "killable": true,
+   "witness": "import pagination\n\ntry:\n    result = pagination.page_window(3.5, 10)\nexcept TypeError:\n    result = \"TypeError from range() with non-integer start\"\nprint(result)",
+   "attempts": 2,
+   "evidence": {
+    "valid": true,
+    "original": {
+     "stdout": "TypeError from range() with non-integer start",
+     "error": ""
+    },
+    "mutant": {
+     "stdout": "[1, 2, 3, 4, 5]",
+     "error": ""
+    }
+   }
+  },
+  {
+   "id": "pagination#164#ROR#0:GtE",
+   "op": "ROR",
+   "lineno": 47,
+   "before": "start + width - 1 > total",
+   "after": "start + width - 1 >= total",
+   "killable": true,
+   "witness": "import pagination\n\n\ndef probe(current, total, width):\n    try:\n        return pagination.page_window(current, total, width)\n    except Exception as e:\n        return \"%s: %s\" % (type(e).__name__, e)\n\n\n# total given as a float: original leaves `start` an int, the faulty\n# version recomputes it as a float and range() blows up.\nprint(probe(1, 5.0, 5))\nprint(probe(9999999999999998, 1e16, 5))",
+   "attempts": 2,
+   "evidence": {
+    "valid": true,
+    "original": {
+     "stdout": "[1, 2, 3, 4, 5]\n[9999999999999996, 9999999999999997, 9999999999999998, 9999999999999999, 10000000000000000]",
+     "error": ""
+    },
+    "mutant": {
+     "stdout": "TypeError: 'float' object cannot be interpreted as an integer\nTypeError: 'float' object cannot be interpreted as an integer",
+     "error": ""
+    }
+   }
+  },
+  {
+   "id": "pagination#173#CRP#zero",
+   "op": "CRP",
+   "lineno": 47,
+   "before": "1",
+   "after": "0",
+   "killable": false,
+   "witness": null,
+   "attempts": 2
+  }
+ ],
+ "rate_limiter": [
+  {
+   "id": "rate_limiter#212#ROR#0:Gt",
+   "op": "ROR",
+   "lineno": 49,
+   "before": "self.tokens >= cost",
+   "after": "self.tokens > cost",
+   "killable": true,
+   "witness": "import rate_limiter\n\nb = rate_limiter.TokenBucket(5, 1.0)\nb.allow(0.0, 5.0)          # drain the bucket to exactly 0.0 tokens\n# tokens == cost boundary, with a negative-zero cost:\nresult = b.wait_time(0.0, -0.0)\nprint(repr(result))         # original: 0.0   faulty: -0.0\n\nb2 = rate_limiter.TokenBucket(5, 2.0)\nb2.allow(0.0, 3.0)          # tokens == 2.0\nr2 = b2.wait_time(0.0, 2.0) # exact boundary, plain path\nprint(repr(r2))",
+   "attempts": 1,
+   "evidence": {
+    "valid": true,
+    "original": {
+     "stdout": "0.0\n0.0",
+     "error": ""
+    },
+    "mutant": {
+     "stdout": "-0.0\n0.0",
+     "error": ""
+    }
+   }
+  }
+ ],
+ "retry_policy": [
+  {
+   "id": "retry_policy#106#RET#none",
+   "op": "RET",
+   "lineno": 40,
+   "before": "return None",
+   "after": "return None",
+   "killable": false,
+   "witness": null,
+   "attempts": 2
+  },
+  {
+   "id": "retry_policy#124#RET#none",
+   "op": "RET",
+   "lineno": 43,
+   "before": "return None",
+   "after": "return None",
+   "killable": false,
+   "witness": null,
+   "attempts": 2
+  },
+  {
+   "id": "retry_policy#138#RET#none",
+   "op": "RET",
+   "lineno": 47,
+   "before": "return None",
+   "after": "return None",
+   "killable": false,
+   "witness": null,
+   "attempts": 2
+  }
+ ],
+ "robots": [
+  {
+   "id": "robots#134#ROR#0:NotEq",
+   "op": "ROR",
+   "lineno": 21,
+   "before": "len(parts) == 1",
+   "after": "len(parts) != 1",
+   "killable": true,
+   "witness": "import robots\n\n\nclass P(str):\n    \"\"\"A str whose endswith() always reports False.\"\"\"\n\n    def endswith(self, *args, **kwargs):\n        return False\n\n\np = P(\"/ab\")\n# Original evaluates path.endswith(parts[-1]) -> False; faulty short-circuits to True.\nprint(\"match:\", robots._match(\"/a*b$\", p))\nprint(\"allowed:\", robots.is_allowed([(\"disallow\", \"/a*b$\")], p))",
+   "attempts": 2,
+   "evidence": {
+    "valid": true,
+    "original": {
+     "stdout": "match: False\nallowed: True",
+     "error": ""
+    },
+    "mutant": {
+     "stdout": "match: True\nallowed: False",
+     "error": ""
+    }
+   }
+  },
+  {
+   "id": "robots#141#CRP#zero",
+   "op": "CRP",
+   "lineno": 21,
+   "before": "1",
+   "after": "0",
+   "killable": true,
+   "witness": "import robots\n\n\nclass FakePath:\n    def startswith(self, s):\n        return True\n\n    def find(self, s, pos=0):\n        return -1\n\n    def endswith(self, s):\n        return False\n\n    def __len__(self):\n        return 3\n\n\nprint(robots.is_allowed([(\"disallow\", \"abc$\")], FakePath()))",
+   "attempts": 2,
+   "evidence": {
+    "valid": true,
+    "original": {
+     "stdout": "False",
+     "error": ""
+    },
+    "mutant": {
+     "stdout": "True",
+     "error": ""
+    }
+   }
+  },
+  {
+   "id": "robots#141#CRP#off_by_one",
+   "op": "CRP",
+   "lineno": 21,
+   "before": "1",
+   "after": "2",
+   "killable": true,
+   "witness": "import robots\n\n\nclass S(str):\n    \"\"\"A str whose endswith() is overridden, exposing the short-circuit branch.\"\"\"\n\n    def endswith(self, *args, **kwargs):\n        return False\n\n\n# Pattern with no '*': parts == [\"/a\"], so len(parts) == 1 in the original,\n# which short-circuits before endswith() is ever consulted.\nprint(robots._match(\"/a$\", S(\"/a\")))",
+   "attempts": 2,
+   "evidence": {
+    "valid": true,
+    "original": {
+     "stdout": "True",
+     "error": ""
+    },
+    "mutant": {
+     "stdout": "False",
+     "error": ""
+    }
+   }
+  },
+  {
+   "id": "robots#171#CRP#zero",
+   "op": "CRP",
+   "lineno": 34,
+   "before": "1",
+   "after": "0",
+   "killable": true,
+   "witness": "import robots\n\n# A rule whose kind is neither \"allow\" nor \"disallow\" (e.g. capitalized or a\n# vendor extension) with an empty pattern still matches every path.\nprint(robots.is_allowed([(\"Allow\", \"\")], \"/anything\"))\nprint(robots.is_allowed([(\"noindex\", \"\")], \"/x\"))",
+   "attempts": 2,
+   "evidence": {
+    "valid": true,
+    "original": {
+     "stdout": "False\nFalse",
+     "error": ""
+    },
+    "mutant": {
+     "stdout": "True\nTrue",
+     "error": ""
+    }
+   }
+  },
+  {
+   "id": "robots#171#CRP#off_by_one",
+   "op": "CRP",
+   "lineno": 34,
+   "before": "1",
+   "after": "2",
+   "killable": false,
+   "witness": null,
+   "attempts": 2
+  }
+ ],
+ "semver": [
+  {
+   "id": "semver#272#ROR#0:LtE",
+   "op": "ROR",
+   "lineno": 52,
+   "before": "va[:3] < vb[:3]",
+   "after": "va[:3] <= vb[:3]",
+   "killable": false,
+   "witness": null,
+   "attempts": 2
+  },
+  {
+   "id": "semver#277#CRP#off_by_one",
+   "op": "CRP",
+   "lineno": 52,
+   "before": "3",
+   "after": "4",
+   "killable": false,
+   "witness": null,
+   "attempts": 2
+  },
+  {
+   "id": "semver#284#CRP#off_by_one",
+   "op": "CRP",
+   "lineno": 52,
+   "before": "3",
+   "after": "4",
+   "killable": false,
+   "witness": null,
+   "attempts": 2
+  },
+  {
+   "id": "semver#380#ROR#0:LtE",
+   "op": "ROR",
+   "lineno": 63,
+   "before": "ka < kb",
+   "after": "ka <= kb",
+   "killable": true,
+   "witness": "import semver\n\n\nclass K:\n    def __eq__(self, other):\n        return False\n\n    def __lt__(self, other):\n        return False\n\n    def __le__(self, other):\n        return True\n\n    def __hash__(self):\n        return 0\n\n\nsemver._pre_key = lambda ident: K()\nprint(semver.compare(\"1.0.0-alpha\", \"1.0.0-beta\"))",
+   "attempts": 2,
+   "evidence": {
+    "valid": true,
+    "original": {
+     "stdout": "1",
+     "error": ""
+    },
+    "mutant": {
+     "stdout": "-1",
+     "error": ""
+    }
+   }
+  },
+  {
+   "id": "semver#407#ROR#0:LtE",
+   "op": "ROR",
+   "lineno": 66,
+   "before": "len(pa) < len(pb)",
+   "after": "len(pa) <= len(pb)",
+   "killable": true,
+   "witness": "import inspect\n\nimport semver\n\nsrc = inspect.getsource(semver.compare)\nlast = src.rstrip().splitlines()[-1].strip()\nprint(\"last line of compare:\", last)\nprint(\"uses <= :\", \"<=\" in last)",
+   "attempts": 2,
+   "evidence": {
+    "valid": true,
+    "original": {
+     "stdout": "last line of compare: return -1 if len(pa) < len(pb) else 1\nuses <= : False",
+     "error": ""
+    },
+    "mutant": {
+     "stdout": "last line of compare: return -1 if len(pa) <= len(pb) else 1\nuses <= : True",
+     "error": ""
+    }
+   }
+  }
+ ],
+ "text_wrap": [
+  {
+   "id": "text_wrap#147#ROR#0:Gt",
+   "op": "ROR",
+   "lineno": 40,
+   "before": "len(suffix) >= limit",
+   "after": "len(suffix) > limit",
+   "killable": true,
+   "witness": "import text_wrap\n\n# len(suffix) == limit and len(text) > limit.\n# Original takes the `suffix[:limit]` branch (works for any sequence).\n# Faulty version falls through to `text[:0].rstrip() + suffix`, which\n# raises TypeError when suffix is not a str.\nresult = text_wrap.truncate(\"hello world\", 3, suffix=list(\"...\"))\nprint(result)",
+   "attempts": 1,
+   "evidence": {
+    "valid": true,
+    "original": {
+     "stdout": "['.', '.', '.']",
+     "error": ""
+    },
+    "mutant": {
+     "stdout": "",
+     "error": "TypeError: can only concatenate str (not \"list\") to str"
+    }
+   }
+  }
+ ]
+}

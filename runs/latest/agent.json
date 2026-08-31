@@ -1,0 +1,577 @@
+{
+ "csv_dialect": {
+  "module": "csv_dialect",
+  "clean_pass": true,
+  "n_tests": 38,
+  "n_asserts": 39,
+  "tests_without_assert": 0,
+  "killed": 61,
+  "survived": 4,
+  "timed_out": 3,
+  "total": 65,
+  "survivors": [
+   {
+    "id": "csv_dialect#198#RET#none",
+    "op": "RET",
+    "lineno": 45,
+    "before": "return None",
+    "after": "return None"
+   },
+   {
+    "id": "csv_dialect#207#CRP#zero",
+    "op": "CRP",
+    "lineno": 47,
+    "before": "1",
+    "after": "0"
+   },
+   {
+    "id": "csv_dialect#253#ROR#0:Lt",
+    "op": "ROR",
+    "lineno": 53,
+    "before": "count <= 1",
+    "after": "count < 1"
+   },
+   {
+    "id": "csv_dialect#257#CRP#zero",
+    "op": "CRP",
+    "lineno": 53,
+    "before": "1",
+    "after": "0"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": "......................................                                   [100%]\n38 passed in 0.02s\n",
+  "wall_seconds": 31.658268928527832,
+  "score": 0.9384615384615385,
+  "usage": {
+   "input_tokens": 18770,
+   "output_tokens": 9305,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.3265,
+   "wall_seconds": 167.7
+  }
+ },
+ "date_ranges": {
+  "module": "date_ranges",
+  "clean_pass": true,
+  "n_tests": 37,
+  "n_asserts": 62,
+  "tests_without_assert": 0,
+  "killed": 33,
+  "survived": 2,
+  "timed_out": 0,
+  "total": 35,
+  "survivors": [
+   {
+    "id": "date_ranges#160#ROR#0:Lt",
+    "op": "ROR",
+    "lineno": 33,
+    "before": "end <= hole_start",
+    "after": "end < hole_start"
+   },
+   {
+    "id": "date_ranges#166#ROR#0:Gt",
+    "op": "ROR",
+    "lineno": 33,
+    "before": "start >= hole_end",
+    "after": "start > hole_end"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": ".....................................                                    [100%]\n37 passed in 0.02s\n",
+  "wall_seconds": 1.520291805267334,
+  "score": 0.9428571428571428,
+  "usage": {
+   "input_tokens": 19939,
+   "output_tokens": 9965,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.3488,
+   "wall_seconds": 104.6
+  }
+ },
+ "duration": {
+  "module": "duration",
+  "clean_pass": true,
+  "n_tests": 23,
+  "n_asserts": 44,
+  "tests_without_assert": 0,
+  "killed": 69,
+  "survived": 3,
+  "timed_out": 0,
+  "total": 72,
+  "survivors": [
+   {
+    "id": "duration#252#ROR#0:LtE",
+    "op": "ROR",
+    "lineno": 57,
+    "before": "seconds < 0",
+    "after": "seconds <= 0"
+   },
+   {
+    "id": "duration#256#CRP#one",
+    "op": "CRP",
+    "lineno": 57,
+    "before": "0",
+    "after": "1"
+   },
+   {
+    "id": "duration#256#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 57,
+    "before": "0",
+    "after": "1"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": ".......................                                                  [100%]\n23 passed in 0.02s\n",
+  "wall_seconds": 2.399564027786255,
+  "score": 0.9583333333333334,
+  "usage": {
+   "input_tokens": 16943,
+   "output_tokens": 7032,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.2605,
+   "wall_seconds": 74.1
+  }
+ },
+ "intervals": {
+  "module": "intervals",
+  "clean_pass": true,
+  "n_tests": 30,
+  "n_asserts": 36,
+  "tests_without_assert": 0,
+  "killed": 35,
+  "survived": 3,
+  "timed_out": 0,
+  "total": 38,
+  "survivors": [
+   {
+    "id": "intervals#176#CRP#zero",
+    "op": "CRP",
+    "lineno": 40,
+    "before": "1",
+    "after": "0"
+   },
+   {
+    "id": "intervals#179#ROR#0:GtE",
+    "op": "ROR",
+    "lineno": 41,
+    "before": "lo > cur_hi",
+    "after": "lo >= cur_hi"
+   },
+   {
+    "id": "intervals#209#ROR#0:GtE",
+    "op": "ROR",
+    "lineno": 44,
+    "before": "hi > cur_hi",
+    "after": "hi >= cur_hi"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": "..............................                                           [100%]\n30 passed in 0.02s\n",
+  "wall_seconds": 1.5081610679626465,
+  "score": 0.9210526315789473,
+  "usage": {
+   "input_tokens": 15342,
+   "output_tokens": 7303,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.2593,
+   "wall_seconds": 78.3
+  }
+ },
+ "lru_ttl": {
+  "module": "lru_ttl",
+  "clean_pass": true,
+  "n_tests": 37,
+  "n_asserts": 75,
+  "tests_without_assert": 0,
+  "killed": 32,
+  "survived": 2,
+  "timed_out": 0,
+  "total": 34,
+  "survivors": [
+   {
+    "id": "lru_ttl#103#RET#none",
+    "op": "RET",
+    "lineno": 29,
+    "before": "return None",
+    "after": "return None"
+   },
+   {
+    "id": "lru_ttl#133#RET#none",
+    "op": "RET",
+    "lineno": 32,
+    "before": "return None",
+    "after": "return None"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": ".....................................                                    [100%]\n37 passed in 0.02s\n",
+  "wall_seconds": 1.577064037322998,
+  "score": 0.9411764705882353,
+  "usage": {
+   "input_tokens": 8679,
+   "output_tokens": 5953,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.1922,
+   "wall_seconds": 66.3
+  },
+  "ratification": {
+   "module": "lru_ttl",
+   "verdict": "flagged",
+   "passes_buggy": true,
+   "passes_fixed": true,
+   "declared": [
+    "get: docstring promises that reading an expired entry removes it from the cache so that len drops, but the implementation returns None without deleting the entry or its order slot, so len is unchanged."
+   ]
+  }
+ },
+ "money": {
+  "module": "money",
+  "clean_pass": true,
+  "n_tests": 31,
+  "n_asserts": 38,
+  "tests_without_assert": 0,
+  "killed": 38,
+  "survived": 2,
+  "timed_out": 0,
+  "total": 40,
+  "survivors": [
+   {
+    "id": "money#161#CRP#zero",
+    "op": "CRP",
+    "lineno": 33,
+    "before": "1",
+    "after": "0"
+   },
+   {
+    "id": "money#216#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 46,
+    "before": "1",
+    "after": "2"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": "...............................                                          [100%]\n31 passed in 0.02s\n",
+  "wall_seconds": 1.6215801239013672,
+  "score": 0.95,
+  "usage": {
+   "input_tokens": 18075,
+   "output_tokens": 9444,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.3265,
+   "wall_seconds": 103.7
+  }
+ },
+ "pagination": {
+  "module": "pagination",
+  "clean_pass": true,
+  "n_tests": 29,
+  "n_asserts": 68,
+  "tests_without_assert": 0,
+  "killed": 66,
+  "survived": 6,
+  "timed_out": 0,
+  "total": 72,
+  "survivors": [
+   {
+    "id": "pagination#80#ROR#0:Gt",
+    "op": "ROR",
+    "lineno": 28,
+    "before": "start >= total_items",
+    "after": "start > total_items"
+   },
+   {
+    "id": "pagination#122#CRP#zero",
+    "op": "CRP",
+    "lineno": 40,
+    "before": "1",
+    "after": "0"
+   },
+   {
+    "id": "pagination#154#ROR#0:LtE",
+    "op": "ROR",
+    "lineno": 45,
+    "before": "start < 1",
+    "after": "start <= 1"
+   },
+   {
+    "id": "pagination#158#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 45,
+    "before": "1",
+    "after": "2"
+   },
+   {
+    "id": "pagination#164#ROR#0:GtE",
+    "op": "ROR",
+    "lineno": 47,
+    "before": "start + width - 1 > total",
+    "after": "start + width - 1 >= total"
+   },
+   {
+    "id": "pagination#173#CRP#zero",
+    "op": "CRP",
+    "lineno": 47,
+    "before": "1",
+    "after": "0"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": ".............................                                            [100%]\n29 passed in 0.02s\n",
+  "wall_seconds": 2.4720001220703125,
+  "score": 0.9166666666666666,
+  "usage": {
+   "input_tokens": 23993,
+   "output_tokens": 14022,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.4705,
+   "wall_seconds": 155.9
+  },
+  "ratification": {
+   "module": "pagination",
+   "verdict": "flagged",
+   "passes_buggy": true,
+   "passes_fixed": true,
+   "declared": [
+    "total_pages: docstring promises the number of pages needed to show total_items at per_page each, but the code returns total_items // per_page + 1, which yields one spurious extra page whenever total_items is an exact multiple of per_page (e.g. total_pages(10, 5) returns 3, not 2)."
+   ]
+  }
+ },
+ "rate_limiter": {
+  "module": "rate_limiter",
+  "clean_pass": true,
+  "n_tests": 38,
+  "n_asserts": 103,
+  "tests_without_assert": 0,
+  "killed": 48,
+  "survived": 1,
+  "timed_out": 0,
+  "total": 49,
+  "survivors": [
+   {
+    "id": "rate_limiter#212#ROR#0:Gt",
+    "op": "ROR",
+    "lineno": 49,
+    "before": "self.tokens >= cost",
+    "after": "self.tokens > cost"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": "......................................                                   [100%]\n38 passed in 0.03s\n",
+  "wall_seconds": 2.0139291286468506,
+  "score": 0.9795918367346939,
+  "usage": {
+   "input_tokens": 58660,
+   "output_tokens": 18972,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.7676,
+   "wall_seconds": 184.4
+  }
+ },
+ "retry_policy": {
+  "module": "retry_policy",
+  "clean_pass": true,
+  "n_tests": 28,
+  "n_asserts": 60,
+  "tests_without_assert": 0,
+  "killed": 51,
+  "survived": 3,
+  "timed_out": 0,
+  "total": 54,
+  "survivors": [
+   {
+    "id": "retry_policy#106#RET#none",
+    "op": "RET",
+    "lineno": 40,
+    "before": "return None",
+    "after": "return None"
+   },
+   {
+    "id": "retry_policy#124#RET#none",
+    "op": "RET",
+    "lineno": 43,
+    "before": "return None",
+    "after": "return None"
+   },
+   {
+    "id": "retry_policy#138#RET#none",
+    "op": "RET",
+    "lineno": 47,
+    "before": "return None",
+    "after": "return None"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": "............................                                             [100%]\n28 passed in 0.02s\n",
+  "wall_seconds": 1.9447650909423828,
+  "score": 0.9444444444444444,
+  "usage": {
+   "input_tokens": 15471,
+   "output_tokens": 6575,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.2417,
+   "wall_seconds": 69.4
+  }
+ },
+ "robots": {
+  "module": "robots",
+  "clean_pass": true,
+  "n_tests": 40,
+  "n_asserts": 48,
+  "tests_without_assert": 0,
+  "killed": 53,
+  "survived": 5,
+  "timed_out": 0,
+  "total": 58,
+  "survivors": [
+   {
+    "id": "robots#134#ROR#0:NotEq",
+    "op": "ROR",
+    "lineno": 21,
+    "before": "len(parts) == 1",
+    "after": "len(parts) != 1"
+   },
+   {
+    "id": "robots#141#CRP#zero",
+    "op": "CRP",
+    "lineno": 21,
+    "before": "1",
+    "after": "0"
+   },
+   {
+    "id": "robots#141#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 21,
+    "before": "1",
+    "after": "2"
+   },
+   {
+    "id": "robots#171#CRP#zero",
+    "op": "CRP",
+    "lineno": 34,
+    "before": "1",
+    "after": "0"
+   },
+   {
+    "id": "robots#171#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 34,
+    "before": "1",
+    "after": "2"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": "........................................                                 [100%]\n40 passed in 0.02s\n",
+  "wall_seconds": 2.103926181793213,
+  "score": 0.9137931034482759,
+  "usage": {
+   "input_tokens": 24440,
+   "output_tokens": 12949,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.4459,
+   "wall_seconds": 146.4
+  },
+  "ratification": {
+   "module": "robots",
+   "verdict": "flagged",
+   "passes_buggy": true,
+   "passes_fixed": true,
+   "declared": [
+    "is_allowed: docstring says an allow rule wins over a disallow rule of equal pattern length, but the code keeps the first rule seen for a given length (strict '>'), so [('disallow','/a'), ('allow','/a')] disallows '/a'.",
+    "_match: a pattern ending in '*$' (e.g. '/a*$') should match any path starting with '/a', but the code requires the match position to equal len(path), so only '/a' itself matches."
+   ]
+  }
+ },
+ "semver": {
+  "module": "semver",
+  "clean_pass": true,
+  "n_tests": 72,
+  "n_asserts": 60,
+  "tests_without_assert": 0,
+  "killed": 101,
+  "survived": 5,
+  "timed_out": 0,
+  "total": 106,
+  "survivors": [
+   {
+    "id": "semver#272#ROR#0:LtE",
+    "op": "ROR",
+    "lineno": 52,
+    "before": "va[:3] < vb[:3]",
+    "after": "va[:3] <= vb[:3]"
+   },
+   {
+    "id": "semver#277#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 52,
+    "before": "3",
+    "after": "4"
+   },
+   {
+    "id": "semver#284#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 52,
+    "before": "3",
+    "after": "4"
+   },
+   {
+    "id": "semver#380#ROR#0:LtE",
+    "op": "ROR",
+    "lineno": 63,
+    "before": "ka < kb",
+    "after": "ka <= kb"
+   },
+   {
+    "id": "semver#407#ROR#0:LtE",
+    "op": "ROR",
+    "lineno": 66,
+    "before": "len(pa) < len(pb)",
+    "after": "len(pa) <= len(pb)"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": "........................................................................ [100%]\n72 passed in 0.03s\n",
+  "wall_seconds": 3.9735867977142334,
+  "score": 0.9528301886792453,
+  "usage": {
+   "input_tokens": 25887,
+   "output_tokens": 13545,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.4681,
+   "wall_seconds": 134.7
+  }
+ },
+ "text_wrap": {
+  "module": "text_wrap",
+  "clean_pass": true,
+  "n_tests": 29,
+  "n_asserts": 30,
+  "tests_without_assert": 0,
+  "killed": 42,
+  "survived": 1,
+  "timed_out": 0,
+  "total": 43,
+  "survivors": [
+   {
+    "id": "text_wrap#147#ROR#0:Gt",
+    "op": "ROR",
+    "lineno": 40,
+    "before": "len(suffix) >= limit",
+    "after": "len(suffix) > limit"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": ".............................                                            [100%]\n29 passed in 0.01s\n",
+  "wall_seconds": 1.688882827758789,
+  "score": 0.9767441860465116,
+  "usage": {
+   "input_tokens": 13167,
+   "output_tokens": 5070,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.1926,
+   "wall_seconds": 57.9
+  }
+ }
+}

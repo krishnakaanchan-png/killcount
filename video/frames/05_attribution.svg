@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs>
+<radialGradient id="bloom" cx="0.8" cy="0.1" r="0.9">
+ <stop offset="0%" stop-color="#f0762f" stop-opacity="0.17"/>
+ <stop offset="50%" stop-color="#f0762f" stop-opacity="0.04"/>
+ <stop offset="100%" stop-color="#0c0c0b" stop-opacity="0"/></radialGradient>
+<radialGradient id="bloom2" cx="0.04" cy="0.96" r="0.7">
+ <stop offset="0%" stop-color="#4a90e8" stop-opacity="0.13"/>
+ <stop offset="100%" stop-color="#0c0c0b" stop-opacity="0"/></radialGradient>
+<linearGradient id="cardg" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0%" stop-color="#1b1a17"/><stop offset="100%" stop-color="#131311"/></linearGradient>
+<linearGradient id="orangeg" x1="0" y1="0" x2="1" y2="0">
+ <stop offset="0%" stop-color="#e8632a"/><stop offset="100%" stop-color="#f5924f"/></linearGradient>
+<linearGradient id="blueg" x1="0" y1="0" x2="1" y2="0">
+ <stop offset="0%" stop-color="#3b7fd4"/><stop offset="100%" stop-color="#5a9df0"/></linearGradient>
+<linearGradient id="redg" x1="0" y1="0" x2="1" y2="0">
+ <stop offset="0%" stop-color="#d8443c"/><stop offset="100%" stop-color="#f0736b"/></linearGradient>
+<linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+ <stop offset="0%" stop-color="#f0762f"/><stop offset="100%" stop-color="#f0762f" stop-opacity="0"/></linearGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+ <path d="M0,1 L9,5 L0,9 z" fill="#605e58"/></marker>
+</defs>
+<rect width="1920" height="1080" fill="#0c0c0b"/>
+<line x1="0" y1="0" x2="0" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="64" y1="0" x2="64" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="128" y1="0" x2="128" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="192" y1="0" x2="192" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="256" y1="0" x2="256" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="320" y1="0" x2="320" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="384" y1="0" x2="384" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="448" y1="0" x2="448" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="512" y1="0" x2="512" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="576" y1="0" x2="576" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="640" y1="0" x2="640" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="704" y1="0" x2="704" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="768" y1="0" x2="768" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="832" y1="0" x2="832" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="896" y1="0" x2="896" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="960" y1="0" x2="960" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1024" y1="0" x2="1024" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1088" y1="0" x2="1088" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1152" y1="0" x2="1152" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1216" y1="0" x2="1216" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1280" y1="0" x2="1280" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1344" y1="0" x2="1344" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1408" y1="0" x2="1408" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1472" y1="0" x2="1472" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1536" y1="0" x2="1536" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1600" y1="0" x2="1600" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1664" y1="0" x2="1664" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1728" y1="0" x2="1728" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1792" y1="0" x2="1792" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1856" y1="0" x2="1856" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="0" x2="1920" y2="0" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="64" x2="1920" y2="64" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="128" x2="1920" y2="128" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="192" x2="1920" y2="192" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="256" x2="1920" y2="256" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="320" x2="1920" y2="320" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="384" x2="1920" y2="384" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="448" x2="1920" y2="448" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="512" x2="1920" y2="512" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="576" x2="1920" y2="576" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="640" x2="1920" y2="640" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="704" x2="1920" y2="704" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="768" x2="1920" y2="768" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="832" x2="1920" y2="832" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="896" x2="1920" y2="896" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="960" x2="1920" y2="960" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="1024" x2="1920" y2="1024" stroke="#fff" stroke-opacity="0.013"/>
+<rect width="1920" height="1080" fill="url(#bloom)"/>
+<rect width="1920" height="1080" fill="url(#bloom2)"/>
+<rect x="128" y="135" width="5" height="17" rx="2.5" fill="#f0762f"/>
+<text x="144" y="148" font-family="Menlo, Courier New, monospace" font-size="20" fill="#f0762f" font-weight="700" text-anchor="start" opacity="1.0">STEP 04</text>
+<text x="128" y="210" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="58" fill="#f7f7f4" font-weight="700" text-anchor="start" opacity="1.0">Where the gain comes from</text>
+<rect x="128" y="264" width="980" height="330" rx="18" fill="url(#cardg)" stroke="#2a2926" stroke-width="1.5"/>
+<rect x="128" y="264" width="980" height="4" rx="2" fill="#f0762f"/>
+<text x="154" y="308" font-family="Menlo, Courier New, monospace" font-size="19" fill="#605e58" font-weight="700" text-anchor="start" opacity="1.0">MEAN MUTATION SCORE</text>
+<text x="436" y="392" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="27" fill="#8d8b83" font-weight="400" text-anchor="end" opacity="1.0">one prompt</text>
+<rect x="458" y="356" width="510" height="48" rx="8" fill="#211f1c"/>
+<rect x="458" y="356" width="466" height="48" rx="8" fill="url(#blueg)"/>
+<text x="988" y="392" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="#8d8b83" font-weight="700" text-anchor="start" opacity="1.0">91.5%</text>
+<text x="436" y="462" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="27" fill="#8d8b83" font-weight="400" text-anchor="end" opacity="1.0">6 tries, no oracle</text>
+<rect x="458" y="426" width="510" height="48" rx="8" fill="#211f1c"/>
+<rect x="458" y="426" width="465" height="48" rx="8" fill="url(#blueg)"/>
+<text x="988" y="462" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="#8d8b83" font-weight="700" text-anchor="start" opacity="1.0">91.2%</text>
+<text x="436" y="532" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="27" fill="#f7f7f4" font-weight="600" text-anchor="end" opacity="1.0">6 tries, with the oracle</text>
+<rect x="458" y="496" width="510" height="48" rx="8" fill="#211f1c"/>
+<rect x="458" y="496" width="481" height="48" rx="8" fill="url(#orangeg)"/>
+<text x="988" y="532" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="#f7f7f4" font-weight="700" text-anchor="start" opacity="1.0">94.5%</text>
+<rect x="1172" y="264" width="620" height="330" rx="18" fill="url(#cardg)" stroke="#2a2926" stroke-width="1.5"/>
+<rect x="1172" y="264" width="620" height="4" rx="2" fill="#4a90e8"/>
+<text x="1198" y="308" font-family="Menlo, Courier New, monospace" font-size="19" fill="#605e58" font-weight="700" text-anchor="start" opacity="1.0">WHAT EACH ARM RECEIVES</text>
+<text x="1198" y="350" font-family="Menlo, Courier New, monospace" font-size="18" fill="#605e58" font-weight="700" text-anchor="start" opacity="1.0">ARM</text>
+<text x="1498" y="350" font-family="Menlo, Courier New, monospace" font-size="18" fill="#605e58" font-weight="700" text-anchor="start" opacity="1.0">TRIES</text>
+<text x="1628" y="350" font-family="Menlo, Courier New, monospace" font-size="18" fill="#605e58" font-weight="700" text-anchor="start" opacity="1.0">SEES FAULTS</text>
+<line x1="1192" y1="370" x2="1772" y2="370" stroke="#2a2926"/>
+<text x="1198" y="418" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="27" fill="#f7f7f4" font-weight="400" text-anchor="start" opacity="1.0">one prompt</text>
+<text x="1498" y="418" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="27" fill="#f7f7f4" font-weight="400" text-anchor="start" opacity="1.0">1</text>
+<text x="1628" y="418" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="27" fill="#f7f7f4" font-weight="400" text-anchor="start" opacity="1.0">no</text>
+<text x="1198" y="484" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="27" fill="#f7f7f4" font-weight="400" text-anchor="start" opacity="1.0">control</text>
+<text x="1498" y="484" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="27" fill="#f7f7f4" font-weight="400" text-anchor="start" opacity="1.0">6</text>
+<text x="1628" y="484" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="27" fill="#f7f7f4" font-weight="400" text-anchor="start" opacity="1.0">no</text>
+<rect x="1186" y="516" width="592" height="54" rx="10" fill="#e8574f" opacity="0.10"/>
+<text x="1198" y="550" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="27" fill="#e8574f" font-weight="600" text-anchor="start" opacity="1.0">agent</text>
+<text x="1498" y="550" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="27" fill="#e8574f" font-weight="600" text-anchor="start" opacity="1.0">6</text>
+<text x="1628" y="550" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="27" fill="#e8574f" font-weight="600" text-anchor="start" opacity="1.0">yes</text>
+<rect x="128" y="644" width="1664" height="240" rx="18" fill="url(#cardg)" stroke="#2a2926" stroke-width="1.5"/>
+<rect x="128" y="644" width="1664" height="4" rx="2" fill="#e8574f"/>
+<text x="154" y="688" font-family="Menlo, Courier New, monospace" font-size="19" fill="#605e58" font-weight="700" text-anchor="start" opacity="1.0">ATTRIBUTION</text>
+<text x="168" y="760" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="76" fill="#605e58" font-weight="700" text-anchor="start" opacity="1.0">-0.3 pp</text>
+<text x="168" y="804" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" fill="#8d8b83" font-weight="400" text-anchor="start" opacity="1.0">iteration on its own</text>
+<text x="728" y="760" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="76" fill="#f0762f" font-weight="700" text-anchor="start" opacity="1.0">+3.3 pp</text>
+<text x="728" y="804" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" fill="#8d8b83" font-weight="400" text-anchor="start" opacity="1.0">the feedback signal</text>
+<text x="1288" y="760" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="76" fill="#f7f7f4" font-weight="700" text-anchor="start" opacity="1.0">0</text>
+<text x="1288" y="804" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" fill="#8d8b83" font-weight="400" text-anchor="start" opacity="1.0">modules where the agent lost</text>
+<text x="128" y="930" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="29" fill="#8d8b83" font-weight="400" text-anchor="start" opacity="1.0">Six retries with nothing to aim at bought nothing at all.</text>
+<line x1="128" y1="988" x2="1792" y2="988" stroke="#2a2926"/>
+<text x="128" y="1028" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="21" fill="#605e58" font-weight="600" text-anchor="start" opacity="1.0">killcount</text>
+<text x="240" y="1028" font-family="Menlo, Courier New, monospace" font-size="21" fill="#605e58" font-weight="400" text-anchor="start" opacity="1.0">attribution</text>
+<rect x="1608" y="1018" width="6" height="6" rx="3" fill="#2a2926"/>
+<rect x="1630" y="1018" width="6" height="6" rx="3" fill="#2a2926"/>
+<rect x="1652" y="1018" width="6" height="6" rx="3" fill="#2a2926"/>
+<rect x="1674" y="1018" width="6" height="6" rx="3" fill="#2a2926"/>
+<rect x="1696" y="1018" width="14" height="6" rx="3" fill="#f0762f"/>
+<rect x="1718" y="1018" width="6" height="6" rx="3" fill="#2a2926"/>
+<rect x="1740" y="1018" width="6" height="6" rx="3" fill="#2a2926"/>
+<rect x="1762" y="1018" width="6" height="6" rx="3" fill="#2a2926"/>
+<rect x="1784" y="1018" width="6" height="6" rx="3" fill="#2a2926"/>
+</svg>

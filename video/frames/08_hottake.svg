@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs>
+<radialGradient id="bloom" cx="0.8" cy="0.1" r="0.9">
+ <stop offset="0%" stop-color="#f0762f" stop-opacity="0.17"/>
+ <stop offset="50%" stop-color="#f0762f" stop-opacity="0.04"/>
+ <stop offset="100%" stop-color="#0c0c0b" stop-opacity="0"/></radialGradient>
+<radialGradient id="bloom2" cx="0.04" cy="0.96" r="0.7">
+ <stop offset="0%" stop-color="#4a90e8" stop-opacity="0.13"/>
+ <stop offset="100%" stop-color="#0c0c0b" stop-opacity="0"/></radialGradient>
+<linearGradient id="cardg" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0%" stop-color="#1b1a17"/><stop offset="100%" stop-color="#131311"/></linearGradient>
+<linearGradient id="orangeg" x1="0" y1="0" x2="1" y2="0">
+ <stop offset="0%" stop-color="#e8632a"/><stop offset="100%" stop-color="#f5924f"/></linearGradient>
+<linearGradient id="blueg" x1="0" y1="0" x2="1" y2="0">
+ <stop offset="0%" stop-color="#3b7fd4"/><stop offset="100%" stop-color="#5a9df0"/></linearGradient>
+<linearGradient id="redg" x1="0" y1="0" x2="1" y2="0">
+ <stop offset="0%" stop-color="#d8443c"/><stop offset="100%" stop-color="#f0736b"/></linearGradient>
+<linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+ <stop offset="0%" stop-color="#f0762f"/><stop offset="100%" stop-color="#f0762f" stop-opacity="0"/></linearGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+ <path d="M0,1 L9,5 L0,9 z" fill="#605e58"/></marker>
+</defs>
+<rect width="1920" height="1080" fill="#0c0c0b"/>
+<line x1="0" y1="0" x2="0" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="64" y1="0" x2="64" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="128" y1="0" x2="128" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="192" y1="0" x2="192" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="256" y1="0" x2="256" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="320" y1="0" x2="320" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="384" y1="0" x2="384" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="448" y1="0" x2="448" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="512" y1="0" x2="512" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="576" y1="0" x2="576" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="640" y1="0" x2="640" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="704" y1="0" x2="704" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="768" y1="0" x2="768" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="832" y1="0" x2="832" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="896" y1="0" x2="896" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="960" y1="0" x2="960" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1024" y1="0" x2="1024" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1088" y1="0" x2="1088" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1152" y1="0" x2="1152" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1216" y1="0" x2="1216" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1280" y1="0" x2="1280" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1344" y1="0" x2="1344" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1408" y1="0" x2="1408" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1472" y1="0" x2="1472" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1536" y1="0" x2="1536" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1600" y1="0" x2="1600" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1664" y1="0" x2="1664" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1728" y1="0" x2="1728" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1792" y1="0" x2="1792" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="1856" y1="0" x2="1856" y2="1080" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="0" x2="1920" y2="0" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="64" x2="1920" y2="64" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="128" x2="1920" y2="128" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="192" x2="1920" y2="192" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="256" x2="1920" y2="256" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="320" x2="1920" y2="320" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="384" x2="1920" y2="384" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="448" x2="1920" y2="448" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="512" x2="1920" y2="512" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="576" x2="1920" y2="576" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="640" x2="1920" y2="640" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="704" x2="1920" y2="704" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="768" x2="1920" y2="768" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="832" x2="1920" y2="832" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="896" x2="1920" y2="896" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="960" x2="1920" y2="960" stroke="#fff" stroke-opacity="0.013"/><line x1="0" y1="1024" x2="1920" y2="1024" stroke="#fff" stroke-opacity="0.013"/>
+<rect width="1920" height="1080" fill="url(#bloom)"/>
+<rect width="1920" height="1080" fill="url(#bloom2)"/>
+<rect x="128" y="135" width="5" height="17" rx="2.5" fill="#f0762f"/>
+<text x="144" y="148" font-family="Menlo, Courier New, monospace" font-size="20" fill="#f0762f" font-weight="700" text-anchor="start" opacity="1.0">THE FINDING</text>
+<text x="128" y="210" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="52" fill="#f7f7f4" font-weight="700" text-anchor="start" opacity="1.0">The change that improved the score made the tests wrong</text>
+<rect x="128" y="264" width="860" height="330" rx="18" fill="url(#cardg)" stroke="#2a2926" stroke-width="1.5"/>
+<rect x="128" y="264" width="860" height="4" rx="2" fill="#e8574f"/>
+<text x="154" y="308" font-family="Menlo, Courier New, monospace" font-size="19" fill="#605e58" font-weight="700" text-anchor="start" opacity="1.0">WHAT VERSION B WROTE INTO THE SUITE</text>
+<text x="154" y="382" font-family="Menlo, Courier New, monospace" font-size="26" fill="#e8574f" font-weight="400" text-anchor="start" opacity="1.0">assert pagination.total_pages(10, 10) == 2</text>
+<text x="154" y="434" font-family="Menlo, Courier New, monospace" font-size="26" fill="#e8574f" font-weight="400" text-anchor="start" opacity="1.0">assert pagination.total_pages(20, 10) == 3</text>
+<text x="154" y="486" font-family="Menlo, Courier New, monospace" font-size="26" fill="#d8d7d2" font-weight="400" text-anchor="start" opacity="1.0"></text>
+<text x="154" y="538" font-family="Menlo, Courier New, monospace" font-size="26" fill="#605e58" font-weight="400" text-anchor="start" opacity="1.0"># the docstring says 20 at 10 is 2 pages</text>
+<rect x="1052" y="264" width="740" height="330" rx="18" fill="url(#cardg)" stroke="#2a2926" stroke-width="1.5"/>
+<rect x="1052" y="264" width="740" height="4" rx="2" fill="#f0762f"/>
+<text x="1078" y="308" font-family="Menlo, Courier New, monospace" font-size="19" fill="#605e58" font-weight="700" text-anchor="start" opacity="1.0">WHY</text>
+<rect x="1082" y="348" width="680" height="48" rx="14" fill="#191816" stroke="#605e58" stroke-width="1.5" stroke-opacity="0.55"/>
+<text x="1422.0" y="381.0" font-family="Menlo, Courier New, monospace" font-size="24" fill="#f7f7f4" font-weight="600" text-anchor="middle" opacity="1.0">told: fault on line 45</text>
+<rect x="1082" y="410" width="680" height="48" rx="14" fill="#191816" stroke="#605e58" stroke-width="1.5" stroke-opacity="0.55"/>
+<text x="1422.0" y="443.0" font-family="Menlo, Courier New, monospace" font-size="24" fill="#f7f7f4" font-weight="600" text-anchor="middle" opacity="1.0">pins down all of line 45</text>
+<rect x="1082" y="472" width="680" height="48" rx="14" fill="#191816" stroke="#605e58" stroke-width="1.5" stroke-opacity="0.55"/>
+<text x="1422.0" y="505.0" font-family="Menlo, Courier New, monospace" font-size="24" fill="#f7f7f4" font-weight="600" text-anchor="middle" opacity="1.0">line 45 is wrong</text>
+<rect x="1082" y="534" width="680" height="48" rx="14" fill="#191816" stroke="#e8574f" stroke-width="1.5" stroke-opacity="0.55"/>
+<text x="1422.0" y="567.0" font-family="Menlo, Courier New, monospace" font-size="24" fill="#f7f7f4" font-weight="600" text-anchor="middle" opacity="1.0">the bug becomes the spec</text>
+<rect x="128" y="644" width="1664" height="240" rx="18" fill="url(#cardg)" stroke="#2a2926" stroke-width="1.5"/>
+<rect x="128" y="644" width="1664" height="4" rx="2" fill="#b07cd6"/>
+<text x="154" y="688" font-family="Menlo, Courier New, monospace" font-size="19" fill="#605e58" font-weight="700" text-anchor="start" opacity="1.0">TWO DIFFERENT QUESTIONS</text>
+<text x="172" y="734" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="34" fill="#f0762f" font-weight="700" text-anchor="start" opacity="1.0">mutation score</text>
+<text x="172" y="776" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="27" fill="#8d8b83" font-weight="400" text-anchor="start" opacity="1.0">does the suite pin the behaviour down?</text>
+<text x="172" y="830" font-family="Menlo, Courier New, monospace" font-size="24" fill="#3fb984" font-weight="400" text-anchor="start" opacity="1.0">answered  ·  94.5%</text>
+<line x1="1028" y1="684" x2="1028" y2="864" stroke="#2a2926"/>
+<text x="1088" y="734" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="34" fill="#e8574f" font-weight="700" text-anchor="start" opacity="1.0">correctness</text>
+<text x="1088" y="776" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="27" fill="#8d8b83" font-weight="400" text-anchor="start" opacity="1.0">is that behaviour right?</text>
+<text x="1088" y="830" font-family="Menlo, Courier New, monospace" font-size="24" fill="#e8574f" font-weight="400" text-anchor="start" opacity="1.0">not measured by the oracle at all</text>
+<text x="128" y="930" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="29" fill="#8d8b83" font-weight="400" text-anchor="start" opacity="1.0">Take one paragraph out of the prompt and the same model writes the top block.</text>
+<line x1="128" y1="988" x2="1792" y2="988" stroke="#2a2926"/>
+<text x="128" y="1028" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="21" fill="#605e58" font-weight="600" text-anchor="start" opacity="1.0">killcount</text>
+<text x="240" y="1028" font-family="Menlo, Courier New, monospace" font-size="21" fill="#605e58" font-weight="400" text-anchor="start" opacity="1.0">hot take</text>
+<rect x="1608" y="1018" width="6" height="6" rx="3" fill="#2a2926"/>
+<rect x="1630" y="1018" width="6" height="6" rx="3" fill="#2a2926"/>
+<rect x="1652" y="1018" width="6" height="6" rx="3" fill="#2a2926"/>
+<rect x="1674" y="1018" width="6" height="6" rx="3" fill="#2a2926"/>
+<rect x="1696" y="1018" width="6" height="6" rx="3" fill="#2a2926"/>
+<rect x="1718" y="1018" width="6" height="6" rx="3" fill="#2a2926"/>
+<rect x="1740" y="1018" width="6" height="6" rx="3" fill="#2a2926"/>
+<rect x="1762" y="1018" width="14" height="6" rx="3" fill="#f0762f"/>
+<rect x="1784" y="1018" width="6" height="6" rx="3" fill="#2a2926"/>
+</svg>

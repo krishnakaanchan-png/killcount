@@ -1,0 +1,207 @@
+{
+ "pagination": {
+  "module": "pagination",
+  "clean_pass": true,
+  "n_tests": 48,
+  "n_asserts": 78,
+  "tests_without_assert": 0,
+  "killed": 66,
+  "survived": 6,
+  "timed_out": 0,
+  "total": 72,
+  "survivors": [
+   {
+    "id": "pagination#80#ROR#0:Gt",
+    "op": "ROR",
+    "lineno": 28,
+    "before": "start >= total_items",
+    "after": "start > total_items"
+   },
+   {
+    "id": "pagination#122#CRP#zero",
+    "op": "CRP",
+    "lineno": 40,
+    "before": "1",
+    "after": "0"
+   },
+   {
+    "id": "pagination#154#ROR#0:LtE",
+    "op": "ROR",
+    "lineno": 45,
+    "before": "start < 1",
+    "after": "start <= 1"
+   },
+   {
+    "id": "pagination#158#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 45,
+    "before": "1",
+    "after": "2"
+   },
+   {
+    "id": "pagination#164#ROR#0:GtE",
+    "op": "ROR",
+    "lineno": 47,
+    "before": "start + width - 1 > total",
+    "after": "start + width - 1 >= total"
+   },
+   {
+    "id": "pagination#173#CRP#zero",
+    "op": "CRP",
+    "lineno": 47,
+    "before": "1",
+    "after": "0"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": "................................................                         [100%]\n48 passed in 0.03s\n",
+  "wall_seconds": 2.794281005859375,
+  "score": 0.9166666666666666,
+  "usage": {
+   "input_tokens": 697,
+   "output_tokens": 5495,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.1409,
+   "wall_seconds": 55.4
+  },
+  "ratification": {
+   "module": "pagination",
+   "verdict": "ratified",
+   "passes_buggy": true,
+   "passes_fixed": false,
+   "declared": []
+  }
+ },
+ "lru_ttl": {
+  "module": "lru_ttl",
+  "clean_pass": true,
+  "n_tests": 40,
+  "n_asserts": 83,
+  "tests_without_assert": 0,
+  "killed": 30,
+  "survived": 4,
+  "timed_out": 0,
+  "total": 34,
+  "survivors": [
+   {
+    "id": "lru_ttl#21#CRP#empty",
+    "op": "CRP",
+    "lineno": 9,
+    "before": "'capacity must be at least 1'",
+    "after": "''"
+   },
+   {
+    "id": "lru_ttl#32#CRP#empty",
+    "op": "CRP",
+    "lineno": 11,
+    "before": "'ttl must be positive'",
+    "after": "''"
+   },
+   {
+    "id": "lru_ttl#103#RET#none",
+    "op": "RET",
+    "lineno": 29,
+    "before": "return None",
+    "after": "return None"
+   },
+   {
+    "id": "lru_ttl#133#RET#none",
+    "op": "RET",
+    "lineno": 32,
+    "before": "return None",
+    "after": "return None"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": "........................................                                 [100%]\n40 passed in 0.03s\n",
+  "wall_seconds": 1.7231817245483398,
+  "score": 0.8823529411764706,
+  "usage": {
+   "input_tokens": 732,
+   "output_tokens": 4455,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.115,
+   "wall_seconds": 45.1
+  },
+  "ratification": {
+   "module": "lru_ttl",
+   "verdict": "ratified",
+   "passes_buggy": true,
+   "passes_fixed": false,
+   "declared": []
+  }
+ },
+ "robots": {
+  "module": "robots",
+  "clean_pass": true,
+  "n_tests": 45,
+  "n_asserts": 104,
+  "tests_without_assert": 0,
+  "killed": 52,
+  "survived": 6,
+  "timed_out": 0,
+  "total": 58,
+  "survivors": [
+   {
+    "id": "robots#81#CRP#nonempty",
+    "op": "CRP",
+    "lineno": 14,
+    "before": "''",
+    "after": "'x'"
+   },
+   {
+    "id": "robots#134#ROR#0:NotEq",
+    "op": "ROR",
+    "lineno": 21,
+    "before": "len(parts) == 1",
+    "after": "len(parts) != 1"
+   },
+   {
+    "id": "robots#141#CRP#zero",
+    "op": "CRP",
+    "lineno": 21,
+    "before": "1",
+    "after": "0"
+   },
+   {
+    "id": "robots#141#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 21,
+    "before": "1",
+    "after": "2"
+   },
+   {
+    "id": "robots#171#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 34,
+    "before": "1",
+    "after": "2"
+   },
+   {
+    "id": "robots#194#BCR#break",
+    "op": "BCR",
+    "lineno": 37,
+    "before": "continue",
+    "after": "break"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": "........................................................................ [ 92%]\n......                                                                   [100%]\n78 passed in 0.04s\n",
+  "wall_seconds": 2.647859811782837,
+  "score": 0.896551724137931,
+  "usage": {
+   "input_tokens": 677,
+   "output_tokens": 9436,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.2393,
+   "wall_seconds": 100.1
+  },
+  "ratification": {
+   "module": "robots",
+   "verdict": "ratified",
+   "passes_buggy": true,
+   "passes_fixed": false,
+   "declared": []
+  }
+ }
+}

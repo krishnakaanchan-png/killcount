@@ -1,0 +1,528 @@
+{
+ "csv_dialect": {
+  "module": "csv_dialect",
+  "clean_pass": true,
+  "n_tests": 40,
+  "n_asserts": 44,
+  "tests_without_assert": 0,
+  "killed": 61,
+  "survived": 4,
+  "timed_out": 3,
+  "total": 65,
+  "survivors": [
+   {
+    "id": "csv_dialect#198#RET#none",
+    "op": "RET",
+    "lineno": 45,
+    "before": "return None",
+    "after": "return None"
+   },
+   {
+    "id": "csv_dialect#207#CRP#zero",
+    "op": "CRP",
+    "lineno": 47,
+    "before": "1",
+    "after": "0"
+   },
+   {
+    "id": "csv_dialect#253#ROR#0:Lt",
+    "op": "ROR",
+    "lineno": 53,
+    "before": "count <= 1",
+    "after": "count < 1"
+   },
+   {
+    "id": "csv_dialect#257#CRP#zero",
+    "op": "CRP",
+    "lineno": 53,
+    "before": "1",
+    "after": "0"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": "........................................                                 [100%]\n40 passed in 0.02s\n",
+  "wall_seconds": 31.656790018081665,
+  "score": 0.9384615384615385,
+  "usage": {
+   "input_tokens": 8523,
+   "output_tokens": 7755,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.2365,
+   "wall_seconds": 122.4
+  }
+ },
+ "date_ranges": {
+  "module": "date_ranges",
+  "clean_pass": true,
+  "n_tests": 56,
+  "n_asserts": 59,
+  "tests_without_assert": 0,
+  "killed": 33,
+  "survived": 2,
+  "timed_out": 0,
+  "total": 35,
+  "survivors": [
+   {
+    "id": "date_ranges#160#ROR#0:Lt",
+    "op": "ROR",
+    "lineno": 33,
+    "before": "end <= hole_start",
+    "after": "end < hole_start"
+   },
+   {
+    "id": "date_ranges#166#ROR#0:Gt",
+    "op": "ROR",
+    "lineno": 33,
+    "before": "start >= hole_end",
+    "after": "start > hole_end"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": "........................................................                 [100%]\n56 passed in 0.03s\n",
+  "wall_seconds": 1.7016308307647705,
+  "score": 0.9428571428571428,
+  "usage": {
+   "input_tokens": 21362,
+   "output_tokens": 12773,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.4261,
+   "wall_seconds": 136.2
+  }
+ },
+ "duration": {
+  "module": "duration",
+  "clean_pass": true,
+  "n_tests": 29,
+  "n_asserts": 54,
+  "tests_without_assert": 0,
+  "killed": 69,
+  "survived": 3,
+  "timed_out": 0,
+  "total": 72,
+  "survivors": [
+   {
+    "id": "duration#252#ROR#0:LtE",
+    "op": "ROR",
+    "lineno": 57,
+    "before": "seconds < 0",
+    "after": "seconds <= 0"
+   },
+   {
+    "id": "duration#256#CRP#one",
+    "op": "CRP",
+    "lineno": 57,
+    "before": "0",
+    "after": "1"
+   },
+   {
+    "id": "duration#256#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 57,
+    "before": "0",
+    "after": "1"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": ".............................                                            [100%]\n29 passed in 0.02s\n",
+  "wall_seconds": 2.600261926651001,
+  "score": 0.9583333333333334,
+  "usage": {
+   "input_tokens": 30069,
+   "output_tokens": 12797,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.4703,
+   "wall_seconds": 138.8
+  }
+ },
+ "intervals": {
+  "module": "intervals",
+  "clean_pass": true,
+  "n_tests": 48,
+  "n_asserts": 58,
+  "tests_without_assert": 0,
+  "killed": 37,
+  "survived": 1,
+  "timed_out": 0,
+  "total": 38,
+  "survivors": [
+   {
+    "id": "intervals#176#CRP#zero",
+    "op": "CRP",
+    "lineno": 40,
+    "before": "1",
+    "after": "0"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": "................................................                         [100%]\n48 passed in 0.03s\n",
+  "wall_seconds": 1.851647138595581,
+  "score": 0.9736842105263158,
+  "usage": {
+   "input_tokens": 132440,
+   "output_tokens": 45747,
+   "cache_read_tokens": 0,
+   "cost_usd": 1.8059,
+   "wall_seconds": 501.2
+  }
+ },
+ "lru_ttl": {
+  "module": "lru_ttl",
+  "clean_pass": true,
+  "n_tests": 30,
+  "n_asserts": 77,
+  "tests_without_assert": 0,
+  "killed": 32,
+  "survived": 2,
+  "timed_out": 0,
+  "total": 34,
+  "survivors": [
+   {
+    "id": "lru_ttl#103#RET#none",
+    "op": "RET",
+    "lineno": 29,
+    "before": "return None",
+    "after": "return None"
+   },
+   {
+    "id": "lru_ttl#133#RET#none",
+    "op": "RET",
+    "lineno": 32,
+    "before": "return None",
+    "after": "return None"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": "..............................                                           [100%]\n30 passed in 0.02s\n",
+  "wall_seconds": 1.6205570697784424,
+  "score": 0.9411764705882353,
+  "usage": {
+   "input_tokens": 17783,
+   "output_tokens": 9196,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.3188,
+   "wall_seconds": 98.4
+  },
+  "ratification": {
+   "module": "lru_ttl",
+   "verdict": "ratified",
+   "passes_buggy": true,
+   "passes_fixed": false,
+   "declared": [
+    "get: docstring promises reading an expired entry removes it from the cache so len drops, but the implementation returns None without deleting the entry, so len is unchanged."
+   ]
+  }
+ },
+ "money": {
+  "module": "money",
+  "clean_pass": true,
+  "n_tests": 35,
+  "n_asserts": 31,
+  "tests_without_assert": 0,
+  "killed": 38,
+  "survived": 2,
+  "timed_out": 0,
+  "total": 40,
+  "survivors": [
+   {
+    "id": "money#161#CRP#zero",
+    "op": "CRP",
+    "lineno": 33,
+    "before": "1",
+    "after": "0"
+   },
+   {
+    "id": "money#216#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 46,
+    "before": "1",
+    "after": "2"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": "...................................                                      [100%]\n35 passed in 0.02s\n",
+  "wall_seconds": 1.6532387733459473,
+  "score": 0.95,
+  "usage": {
+   "input_tokens": 19126,
+   "output_tokens": 10055,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.347,
+   "wall_seconds": 111.6
+  }
+ },
+ "pagination": {
+  "module": "pagination",
+  "clean_pass": true,
+  "n_tests": 36,
+  "n_asserts": 85,
+  "tests_without_assert": 0,
+  "killed": 71,
+  "survived": 1,
+  "timed_out": 0,
+  "total": 72,
+  "survivors": [
+   {
+    "id": "pagination#80#ROR#0:Gt",
+    "op": "ROR",
+    "lineno": 28,
+    "before": "start >= total_items",
+    "after": "start > total_items"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": "....................................                                     [100%]\n36 passed in 0.03s\n",
+  "wall_seconds": 2.687771797180176,
+  "score": 0.9861111111111112,
+  "usage": {
+   "input_tokens": 51888,
+   "output_tokens": 24912,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.8822,
+   "wall_seconds": 278.3
+  },
+  "ratification": {
+   "module": "pagination",
+   "verdict": "ratified",
+   "passes_buggy": true,
+   "passes_fixed": false,
+   "declared": [
+    "total_pages: docstring promises the number of pages needed to show total_items at per_page each, but 'total_items // per_page + 1' adds a spurious extra page whenever total_items is an exact positive multiple of per_page (e.g. total_pages(10, 5) returns 3, not 2)."
+   ]
+  }
+ },
+ "rate_limiter": {
+  "module": "rate_limiter",
+  "clean_pass": true,
+  "n_tests": 26,
+  "n_asserts": 81,
+  "tests_without_assert": 0,
+  "killed": 47,
+  "survived": 2,
+  "timed_out": 0,
+  "total": 49,
+  "survivors": [
+   {
+    "id": "rate_limiter#91#ROR#0:Lt",
+    "op": "ROR",
+    "lineno": 22,
+    "before": "elapsed <= 0",
+    "after": "elapsed < 0"
+   },
+   {
+    "id": "rate_limiter#212#ROR#0:Gt",
+    "op": "ROR",
+    "lineno": 49,
+    "before": "self.tokens >= cost",
+    "after": "self.tokens > cost"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": "..........................                                               [100%]\n26 passed in 0.02s\n",
+  "wall_seconds": 1.9812390804290771,
+  "score": 0.9591836734693877,
+  "usage": {
+   "input_tokens": 23917,
+   "output_tokens": 12715,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.4375,
+   "wall_seconds": 142.8
+  }
+ },
+ "retry_policy": {
+  "module": "retry_policy",
+  "clean_pass": true,
+  "n_tests": 29,
+  "n_asserts": 58,
+  "tests_without_assert": 0,
+  "killed": 51,
+  "survived": 3,
+  "timed_out": 0,
+  "total": 54,
+  "survivors": [
+   {
+    "id": "retry_policy#106#RET#none",
+    "op": "RET",
+    "lineno": 40,
+    "before": "return None",
+    "after": "return None"
+   },
+   {
+    "id": "retry_policy#124#RET#none",
+    "op": "RET",
+    "lineno": 43,
+    "before": "return None",
+    "after": "return None"
+   },
+   {
+    "id": "retry_policy#138#RET#none",
+    "op": "RET",
+    "lineno": 47,
+    "before": "return None",
+    "after": "return None"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": ".............................                                            [100%]\n29 passed in 0.02s\n",
+  "wall_seconds": 1.9743072986602783,
+  "score": 0.9444444444444444,
+  "usage": {
+   "input_tokens": 15317,
+   "output_tokens": 7884,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.2737,
+   "wall_seconds": 84.1
+  }
+ },
+ "robots": {
+  "module": "robots",
+  "clean_pass": true,
+  "n_tests": 43,
+  "n_asserts": 63,
+  "tests_without_assert": 0,
+  "killed": 54,
+  "survived": 4,
+  "timed_out": 0,
+  "total": 58,
+  "survivors": [
+   {
+    "id": "robots#134#ROR#0:NotEq",
+    "op": "ROR",
+    "lineno": 21,
+    "before": "len(parts) == 1",
+    "after": "len(parts) != 1"
+   },
+   {
+    "id": "robots#141#CRP#zero",
+    "op": "CRP",
+    "lineno": 21,
+    "before": "1",
+    "after": "0"
+   },
+   {
+    "id": "robots#141#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 21,
+    "before": "1",
+    "after": "2"
+   },
+   {
+    "id": "robots#171#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 34,
+    "before": "1",
+    "after": "2"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": "...........................................                              [100%]\n43 passed in 0.02s\n",
+  "wall_seconds": 2.20855712890625,
+  "score": 0.9310344827586207,
+  "usage": {
+   "input_tokens": 54732,
+   "output_tokens": 23017,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.8491,
+   "wall_seconds": 253.5
+  },
+  "ratification": {
+   "module": "robots",
+   "verdict": "flagged",
+   "passes_buggy": true,
+   "passes_fixed": true,
+   "declared": [
+    "is_allowed: the docstring says that when an allow and a disallow rule match with equal pattern length the allow wins, but the code uses a strict '>' comparison, so the rule that appears first in the list wins; a disallow listed before an equal-length allow beats it.",
+    "_match: '*' is matched non-backtracking with str.find, so glob-style anchored patterns can fail: '/a*$' does not match '/abc' and '/a*b$' does not match '/axbyb', even though '*' should mean 'any run'."
+   ]
+  }
+ },
+ "semver": {
+  "module": "semver",
+  "clean_pass": true,
+  "n_tests": 41,
+  "n_asserts": 51,
+  "tests_without_assert": 0,
+  "killed": 101,
+  "survived": 5,
+  "timed_out": 0,
+  "total": 106,
+  "survivors": [
+   {
+    "id": "semver#272#ROR#0:LtE",
+    "op": "ROR",
+    "lineno": 52,
+    "before": "va[:3] < vb[:3]",
+    "after": "va[:3] <= vb[:3]"
+   },
+   {
+    "id": "semver#277#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 52,
+    "before": "3",
+    "after": "4"
+   },
+   {
+    "id": "semver#284#CRP#off_by_one",
+    "op": "CRP",
+    "lineno": 52,
+    "before": "3",
+    "after": "4"
+   },
+   {
+    "id": "semver#380#ROR#0:LtE",
+    "op": "ROR",
+    "lineno": 63,
+    "before": "ka < kb",
+    "after": "ka <= kb"
+   },
+   {
+    "id": "semver#407#ROR#0:LtE",
+    "op": "ROR",
+    "lineno": 66,
+    "before": "len(pa) < len(pb)",
+    "after": "len(pa) <= len(pb)"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": ".........................................                                [100%]\n41 passed in 0.02s\n",
+  "wall_seconds": 3.7138686180114746,
+  "score": 0.9528301886792453,
+  "usage": {
+   "input_tokens": 138504,
+   "output_tokens": 45302,
+   "cache_read_tokens": 0,
+   "cost_usd": 1.8251,
+   "wall_seconds": 449.0
+  }
+ },
+ "text_wrap": {
+  "module": "text_wrap",
+  "clean_pass": true,
+  "n_tests": 38,
+  "n_asserts": 41,
+  "tests_without_assert": 0,
+  "killed": 42,
+  "survived": 1,
+  "timed_out": 0,
+  "total": 43,
+  "survivors": [
+   {
+    "id": "text_wrap#147#ROR#0:Gt",
+    "op": "ROR",
+    "lineno": 40,
+    "before": "len(suffix) >= limit",
+    "after": "len(suffix) > limit"
+   }
+  ],
+  "line_coverage": 100.0,
+  "clean_output": "......................................                                   [100%]\n38 passed in 0.02s\n",
+  "wall_seconds": 1.7238619327545166,
+  "score": 0.9767441860465116,
+  "usage": {
+   "input_tokens": 16485,
+   "output_tokens": 8093,
+   "cache_read_tokens": 0,
+   "cost_usd": 0.2848,
+   "wall_seconds": 90.6
+  }
+ }
+}

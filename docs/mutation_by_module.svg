@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 624 591" width="624" height="591" role="img" aria-label="Mutation score by module">
+<style>
+  .surface { fill: #fcfcfb; }
+  .ink     { fill: #0b0b0b; }
+  .ink-2   { fill: #52514e; }
+  .grid    { stroke: #e3e2df; stroke-width: 1; }
+  .axis    { stroke: #c9c8c4; stroke-width: 1; }
+  .s1 { fill: #2a78d6; } .s2 { fill: #eb6834; } .s3 { fill: #1baf7a; }
+  .trace { fill: none; stroke: #eb6834; stroke-width: 1; opacity: 0.22; }
+  .mean-line { fill: none; stroke: #eb6834; stroke-width: 2; }
+  @media (prefers-color-scheme: dark) {
+    .surface { fill: #1a1a19; }
+    .ink     { fill: #ffffff; }
+    .ink-2   { fill: #c3c2b7; }
+    .grid    { stroke: #33322f; }
+    .axis    { stroke: #4a4945; }
+    .s1 { fill: #3987e5; } .s2 { fill: #d95926; } .s3 { fill: #199e70; }
+    .trace, .mean-line { stroke: #d95926; }
+  }
+  text { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif; }
+</style>
+<rect class="surface" x="0" y="0" width="624" height="591"/>
+<text class="ink" x="132" y="24" font-size="14" font-weight="600">Mutation score by module</text>
+<text class="ink-2" x="132" y="41" font-size="11.5">Share of 666 injected faults detected. Higher is better.</text>
+<rect class="s1" x="132" y="571" width="10" height="10" rx="2"/>
+<text class="ink-2" x="147" y="579" font-size="12">one prompt</text>
+<rect class="s2" x="222" y="571" width="10" height="10" rx="2"/>
+<text class="ink-2" x="237" y="579" font-size="12">6 tries, no oracle</text>
+<rect class="s3" x="364" y="571" width="10" height="10" rx="2"/>
+<text class="ink-2" x="379" y="579" font-size="12">mutation guided agent</text>
+<line class="grid" x1="132.0" y1="68" x2="132.0" y2="549"/>
+<text class="ink-2" x="132.0" y="62" font-size="10.5" text-anchor="middle">0%</text>
+<line class="grid" x1="220.0" y1="68" x2="220.0" y2="549"/>
+<text class="ink-2" x="220.0" y="62" font-size="10.5" text-anchor="middle">20%</text>
+<line class="grid" x1="308.0" y1="68" x2="308.0" y2="549"/>
+<text class="ink-2" x="308.0" y="62" font-size="10.5" text-anchor="middle">40%</text>
+<line class="grid" x1="396.0" y1="68" x2="396.0" y2="549"/>
+<text class="ink-2" x="396.0" y="62" font-size="10.5" text-anchor="middle">60%</text>
+<line class="grid" x1="484.0" y1="68" x2="484.0" y2="549"/>
+<text class="ink-2" x="484.0" y="62" font-size="10.5" text-anchor="middle">80%</text>
+<line class="grid" x1="572.0" y1="68" x2="572.0" y2="549"/>
+<text class="ink-2" x="572.0" y="62" font-size="10.5" text-anchor="middle">100%</text>
+<line class="axis" x1="132" y1="68" x2="132" y2="549"/>
+<text class="ink" x="122" y="92.5" font-size="11.5" text-anchor="end" font-weight="400">csv_dialect</text>
+<path class="s1" d="M132.0,76.0 H527.9 A3.5,3.5 0 0 1 531.4,79.5 V79.5 A3.5,3.5 0 0 1 527.9,83.0 H132.0 Z"/>
+<path class="s2" d="M132.0,85.0 H534.7 A3.5,3.5 0 0 1 538.2,88.5 V88.5 A3.5,3.5 0 0 1 534.7,92.0 H132.0 Z"/>
+<path class="s3" d="M132.0,94.0 H541.4 A3.5,3.5 0 0 1 544.9,97.5 V97.5 A3.5,3.5 0 0 1 541.4,101.0 H132.0 Z"/>
+<text class="ink" x="122" y="129.5" font-size="11.5" text-anchor="end" font-weight="400">date_ranges</text>
+<path class="s1" d="M132.0,113.0 H543.4 A3.5,3.5 0 0 1 546.9,116.5 V116.5 A3.5,3.5 0 0 1 543.4,120.0 H132.0 Z"/>
+<path class="s2" d="M132.0,122.0 H505.6 A3.5,3.5 0 0 1 509.1,125.5 V125.5 A3.5,3.5 0 0 1 505.6,129.0 H132.0 Z"/>
+<path class="s3" d="M132.0,131.0 H543.4 A3.5,3.5 0 0 1 546.9,134.5 V134.5 A3.5,3.5 0 0 1 543.4,138.0 H132.0 Z"/>
+<text class="ink" x="122" y="166.5" font-size="11.5" text-anchor="end" font-weight="400">duration</text>
+<path class="s1" d="M132.0,150.0 H525.7 A3.5,3.5 0 0 1 529.2,153.5 V153.5 A3.5,3.5 0 0 1 525.7,157.0 H132.0 Z"/>
+<path class="s2" d="M132.0,159.0 H550.2 A3.5,3.5 0 0 1 553.7,162.5 V162.5 A3.5,3.5 0 0 1 550.2,166.0 H132.0 Z"/>
+<path class="s3" d="M132.0,168.0 H550.2 A3.5,3.5 0 0 1 553.7,171.5 V171.5 A3.5,3.5 0 0 1 550.2,175.0 H132.0 Z"/>
+<text class="ink" x="122" y="203.5" font-size="11.5" text-anchor="end" font-weight="400">intervals</text>
+<path class="s1" d="M132.0,187.0 H522.2 A3.5,3.5 0 0 1 525.7,190.5 V190.5 A3.5,3.5 0 0 1 522.2,194.0 H132.0 Z"/>
+<path class="s2" d="M132.0,196.0 H510.6 A3.5,3.5 0 0 1 514.1,199.5 V199.5 A3.5,3.5 0 0 1 510.6,203.0 H132.0 Z"/>
+<path class="s3" d="M132.0,205.0 H533.8 A3.5,3.5 0 0 1 537.3,208.5 V208.5 A3.5,3.5 0 0 1 533.8,212.0 H132.0 Z"/>
+<text class="ink" x="122" y="240.5" font-size="11.5" text-anchor="end" font-weight="400">lru_ttl</text>
+<path class="s1" d="M132.0,224.0 H542.6 A3.5,3.5 0 0 1 546.1,227.5 V227.5 A3.5,3.5 0 0 1 542.6,231.0 H132.0 Z"/>
+<path class="s2" d="M132.0,233.0 H516.7 A3.5,3.5 0 0 1 520.2,236.5 V236.5 A3.5,3.5 0 0 1 516.7,240.0 H132.0 Z"/>
+<path class="s3" d="M132.0,242.0 H542.6 A3.5,3.5 0 0 1 546.1,245.5 V245.5 A3.5,3.5 0 0 1 542.6,249.0 H132.0 Z"/>
+<text class="ink" x="122" y="277.5" font-size="11.5" text-anchor="end" font-weight="400">money</text>
+<path class="s1" d="M132.0,261.0 H546.5 A3.5,3.5 0 0 1 550.0,264.5 V264.5 A3.5,3.5 0 0 1 546.5,268.0 H132.0 Z"/>
+<path class="s2" d="M132.0,270.0 H546.5 A3.5,3.5 0 0 1 550.0,273.5 V273.5 A3.5,3.5 0 0 1 546.5,277.0 H132.0 Z"/>
+<path class="s3" d="M132.0,279.0 H546.5 A3.5,3.5 0 0 1 550.0,282.5 V282.5 A3.5,3.5 0 0 1 546.5,286.0 H132.0 Z"/>
+<text class="ink" x="122" y="314.5" font-size="11.5" text-anchor="end" font-weight="400">pagination</text>
+<path class="s1" d="M132.0,298.0 H519.6 A3.5,3.5 0 0 1 523.1,301.5 V301.5 A3.5,3.5 0 0 1 519.6,305.0 H132.0 Z"/>
+<path class="s2" d="M132.0,307.0 H519.6 A3.5,3.5 0 0 1 523.1,310.5 V310.5 A3.5,3.5 0 0 1 519.6,314.0 H132.0 Z"/>
+<path class="s3" d="M132.0,316.0 H531.8 A3.5,3.5 0 0 1 535.3,319.5 V319.5 A3.5,3.5 0 0 1 531.8,323.0 H132.0 Z"/>
+<text class="ink" x="122" y="351.5" font-size="11.5" text-anchor="end" font-weight="400">rate_limiter</text>
+<path class="s1" d="M132.0,335.0 H550.5 A3.5,3.5 0 0 1 554.0,338.5 V338.5 A3.5,3.5 0 0 1 550.5,342.0 H132.0 Z"/>
+<path class="s2" d="M132.0,344.0 H514.6 A3.5,3.5 0 0 1 518.1,347.5 V347.5 A3.5,3.5 0 0 1 514.6,351.0 H132.0 Z"/>
+<path class="s3" d="M132.0,353.0 H559.5 A3.5,3.5 0 0 1 563.0,356.5 V356.5 A3.5,3.5 0 0 1 559.5,360.0 H132.0 Z"/>
+<text class="ink" x="122" y="388.5" font-size="11.5" text-anchor="end" font-weight="400">retry_policy</text>
+<path class="s1" d="M132.0,372.0 H511.5 A3.5,3.5 0 0 1 515.0,375.5 V375.5 A3.5,3.5 0 0 1 511.5,379.0 H132.0 Z"/>
+<path class="s2" d="M132.0,381.0 H527.8 A3.5,3.5 0 0 1 531.3,384.5 V384.5 A3.5,3.5 0 0 1 527.8,388.0 H132.0 Z"/>
+<path class="s3" d="M132.0,390.0 H544.1 A3.5,3.5 0 0 1 547.6,393.5 V393.5 A3.5,3.5 0 0 1 544.1,397.0 H132.0 Z"/>
+<text class="ink" x="122" y="425.5" font-size="11.5" text-anchor="end" font-weight="400">robots</text>
+<path class="s1" d="M132.0,409.0 H500.2 A3.5,3.5 0 0 1 503.7,412.5 V412.5 A3.5,3.5 0 0 1 500.2,416.0 H132.0 Z"/>
+<path class="s2" d="M132.0,418.0 H523.0 A3.5,3.5 0 0 1 526.5,421.5 V421.5 A3.5,3.5 0 0 1 523.0,425.0 H132.0 Z"/>
+<path class="s3" d="M132.0,427.0 H530.6 A3.5,3.5 0 0 1 534.1,430.5 V430.5 A3.5,3.5 0 0 1 530.6,434.0 H132.0 Z"/>
+<text class="ink" x="122" y="462.5" font-size="11.5" text-anchor="end" font-weight="400">semver</text>
+<path class="s1" d="M132.0,446.0 H522.8 A3.5,3.5 0 0 1 526.3,449.5 V449.5 A3.5,3.5 0 0 1 522.8,453.0 H132.0 Z"/>
+<path class="s2" d="M132.0,455.0 H547.7 A3.5,3.5 0 0 1 551.2,458.5 V458.5 A3.5,3.5 0 0 1 547.7,462.0 H132.0 Z"/>
+<path class="s3" d="M132.0,464.0 H547.7 A3.5,3.5 0 0 1 551.2,467.5 V467.5 A3.5,3.5 0 0 1 547.7,471.0 H132.0 Z"/>
+<text class="ink" x="122" y="499.5" font-size="11.5" text-anchor="end" font-weight="400">text_wrap</text>
+<path class="s1" d="M132.0,483.0 H558.3 A3.5,3.5 0 0 1 561.8,486.5 V486.5 A3.5,3.5 0 0 1 558.3,490.0 H132.0 Z"/>
+<path class="s2" d="M132.0,492.0 H558.3 A3.5,3.5 0 0 1 561.8,495.5 V495.5 A3.5,3.5 0 0 1 558.3,499.0 H132.0 Z"/>
+<path class="s3" d="M132.0,501.0 H558.3 A3.5,3.5 0 0 1 561.8,504.5 V504.5 A3.5,3.5 0 0 1 558.3,508.0 H132.0 Z"/>
+<text class="ink" x="122" y="536.5" font-size="11.5" text-anchor="end" font-weight="600">mean</text>
+<path class="s1" d="M132.0,520.0 H530.9 A3.5,3.5 0 0 1 534.4,523.5 V523.5 A3.5,3.5 0 0 1 530.9,527.0 H132.0 Z"/>
+<text class="ink" x="540.4" y="526.5" font-size="10.5" font-weight="600">91.5%</text>
+<path class="s2" d="M132.0,529.0 H529.6 A3.5,3.5 0 0 1 533.1,532.5 V532.5 A3.5,3.5 0 0 1 529.6,536.0 H132.0 Z"/>
+<text class="ink" x="539.1" y="535.5" font-size="10.5" font-weight="600">91.2%</text>
+<path class="s3" d="M132.0,538.0 H544.2 A3.5,3.5 0 0 1 547.7,541.5 V541.5 A3.5,3.5 0 0 1 544.2,545.0 H132.0 Z"/>
+<text class="ink" x="553.7" y="544.5" font-size="10.5" font-weight="600">94.5%</text>
+</svg>

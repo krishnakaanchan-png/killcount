@@ -1,0 +1,8 @@
+{"t": 0.0, "type": "meta", "data": {"stage": "triage", "module": "retry_policy", "model": "claude-opus-5"}}
+{"t": 1.477, "type": "witness_attempt", "data": {"mutant": "retry_policy#106#RET#none", "attempt": 1, "program": "", "result": {"valid": false, "original": {"stdout": "", "error": ""}, "mutant": {"stdout": "", "error": ""}}}}
+{"t": 3.727, "type": "witness_attempt", "data": {"mutant": "retry_policy#106#RET#none", "attempt": 2, "program": "", "result": {"valid": false, "original": {"stdout": "", "error": ""}, "mutant": {"stdout": "", "error": ""}}}}
+{"t": 5.869, "type": "witness_attempt", "data": {"mutant": "retry_policy#124#RET#none", "attempt": 1, "program": "", "result": {"valid": false, "original": {"stdout": "", "error": ""}, "mutant": {"stdout": "", "error": ""}}}}
+{"t": 7.864, "type": "witness_attempt", "data": {"mutant": "retry_policy#124#RET#none", "attempt": 2, "program": "", "result": {"valid": false, "original": {"stdout": "", "error": ""}, "mutant": {"stdout": "", "error": ""}}}}
+{"t": 9.218, "type": "witness_attempt", "data": {"mutant": "retry_policy#138#RET#none", "attempt": 1, "program": "", "result": {"valid": false, "original": {"stdout": "", "error": ""}, "mutant": {"stdout": "", "error": ""}}}}
+{"t": 11.235, "type": "witness_attempt", "data": {"mutant": "retry_policy#138#RET#none", "attempt": 2, "program": "", "result": {"valid": false, "original": {"stdout": "", "error": ""}, "mutant": {"stdout": "", "error": ""}}}}
+{"t": 11.236, "type": "final", "data": {"input_tokens": 5169, "output_tokens": 0, "cache_read_tokens": 0, "cost_usd": 0.0258, "wall_seconds": 11.2}}
