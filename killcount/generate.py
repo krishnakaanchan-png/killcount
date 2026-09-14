@@ -4,7 +4,6 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-import anthropic
 
 from . import prompts
 from .client import DEFAULT_MODEL, FALLBACK_BETA, Capabilities, load_or_probe, make_client, request_kwargs
@@ -62,17 +61,8 @@ def tools_for(caps: Capabilities) -> list[dict]:
 
 
 def _create(api, caps: Capabilities, **kwargs):
-    """One API call, using only the parameters this endpoint accepts."""
-    kwargs.update(request_kwargs(caps))
-    if caps.fallbacks:
-        try:
-            return api.beta.messages.create(
-                betas=[FALLBACK_BETA], fallbacks="default", **kwargs
-            )
-        except anthropic.APIStatusError as exc:
-            if exc.status_code != 400:
-                raise
-    return api.messages.create(**kwargs)
+    """Historical generation is intentionally disabled after the Azure migration."""
+    raise RuntimeError("Use testguard.agent with Microsoft Azure OpenAI; legacy runs are read-only evidence.")
 
 
 def _format_feedback(result: SuiteResult, cap: int = 25, style: str = "diff") -> str:

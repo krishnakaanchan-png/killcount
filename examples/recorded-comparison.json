@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "evidence_kind": "curated",
+  "label": "Curated Python artifact comparison. Not a live Copilot, Azure generation, or Stryker.NET benchmark.",
+  "reference": "historical-mutation-guided",
+  "workloads": [
+    {
+      "id": "pagination",
+      "project_path": "../testguard.demo.json",
+      "suites": [
+        {
+          "id": "historical-mutation-guided",
+          "suite_path": "../runs/latest/agent_lineno/suites/test_pagination.py",
+          "source_sha256": "2e71e492e577752d8da202d65aad9acac2dba2dceb2c888d12412b784f863ba8",
+          "generation": {
+            "product": "Historical Claude-based generator",
+            "workflow": "Original mutation-guided agent with line-number survivor feedback",
+            "model": "claude-opus-5",
+            "feedback": "mutation",
+            "holdout_access": "exposed",
+            "submission_budget": 6,
+            "recording_path": "../trajectories/latest/agent_lineno/pagination.jsonl"
+          }
+        },
+        {
+          "id": "curated-bug-preserving",
+          "suite_path": "bug_preserving_suite.py",
+          "source_sha256": "2e71e492e577752d8da202d65aad9acac2dba2dceb2c888d12412b784f863ba8",
+          "generation": {
+            "product": "Curated development fixture",
+            "workflow": "Demonstration suite assembled during project development; not a product benchmark",
+            "model": null,
+            "feedback": "not-recorded",
+            "holdout_access": "exposed"
+          }
+        },
+        {
+          "id": "curated-reviewed",
+          "suite_path": "reviewed_suite.py",
+          "source_sha256": "2e71e492e577752d8da202d65aad9acac2dba2dceb2c888d12412b784f863ba8",
+          "generation": {
+            "product": "Curated development fixture",
+            "workflow": "Demonstration suite accepting the reviewed pagination fix; not a product benchmark",
+            "model": null,
+            "feedback": "not-recorded",
+            "holdout_access": "exposed"
+          }
+        }
+      ]
+    }
+  ]
+}

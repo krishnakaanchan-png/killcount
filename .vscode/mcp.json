@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "testguard": {
+      "type": "stdio",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "-m", "testguard.mcp_server",
+        "--workspace", "${workspaceFolder}",
+        "--store", "${workspaceFolder}/.testguard"
+      ]
+    }
+  }
+}

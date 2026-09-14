@@ -1,0 +1,15 @@
+{
+  "status": "registration-template",
+  "schema_version": "0.0.1",
+  "authentication": "Microsoft Entra application role TestGuard.Evaluate",
+  "evaluators": [
+    {"name": "testguard_fault_detection", "path": "/evaluators/fault_detection", "description": "Held-out fault detection only; inconclusive executions are not successes."},
+    {"name": "testguard_change_acceptance", "path": "/evaluators/approved_change_acceptance", "description": "Acceptance of reviewed fixes and refactors; no references means no score."},
+    {"name": "testguard_policy", "path": "/evaluators/policy", "description": "Conjunction of independent policy dimensions, not an averaged trust score."}
+  ],
+  "request_example": {
+    "schema_version": "0.0.1",
+    "data": {"item": {"run_id": "REPLACE_WITH_RUN_ID", "suite_hash": "REPLACE_WITH_SUITE_SHA256", "case_hash": "REPLACE_WITH_CASE_SHA256"}}
+  },
+  "note": "Register endpoint-based evaluators in your Foundry project against the deployed endpoint. This file is an integration descriptor, not an ARM deployment or a claim of registration."
+}

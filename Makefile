@@ -1,4 +1,4 @@
-PY := ./.venv/bin/python
+PY ?= python
 
 # Load .env if present so credentials never live in shell history or the repo.
 ifneq (,$(wildcard .env))
@@ -6,50 +6,55 @@ include .env
 export
 endif
 
-.PHONY: setup manifest baseline agent eval report clean probe check
+.PHONY: setup manifest baseline agent eval report clean probe check test sandbox demo legacy-report verify
 
 setup:
-	python3 -m venv .venv
-	./.venv/bin/pip -q install --upgrade pip
-	./.venv/bin/pip -q install -r requirements.txt
+	$(PY) -m pip install -e ".[dev,azure]"
 
 manifest:
 	$(PY) -m killcount.manifest
 
 baseline:
-	$(PY) -m killcount.run_eval --arm baseline
+	$(PY) -m testguard generate $(PROJECT) --arm baseline $(ALLOW_CODE_UPLOAD)
 
 agent:
-	$(PY) -m killcount.run_eval --arm agent
+	$(PY) -m testguard generate $(PROJECT) --arm testguard $(ALLOW_CODE_UPLOAD)
 
 eval:
-	$(PY) -m killcount.run_eval --arm both
+	$(PY) -m testguard evaluate $(PROJECT)
 
 report:
-	$(PY) -m killcount.report
+	$(PY) -m testguard report $(RUN)
 
 clean:
-	rm -rf runs/latest trajectories/latest
+	@echo "Recorded evidence is never deleted automatically. Remove only the generated runs you intend to discard."
 
 probe:
-	$(PY) -m killcount.client
+	$(PY) -m testguard doctor --probe
 
 check:
-	@test -n "$(KILLCOUNT_API_KEY)$(ANTHROPIC_API_KEY)" || (echo "no API key: copy .env.example to .env and fill it in" && exit 1)
-	@echo "endpoint: $(if $(KILLCOUNT_BASE_URL),$(KILLCOUNT_BASE_URL),https://api.anthropic.com)"
-	@echo "model:    $(if $(KILLCOUNT_MODEL),$(KILLCOUNT_MODEL),claude-opus-5)"
-	@echo "key:      set"
+	$(PY) -m testguard doctor
 
 demo:
-	$(PY) -m killcount.demo --module pagination --pace $(PACE)
+	$(PY) -m testguard demo
 
 verify:
 	$(PY) -m killcount.verify_claims
 
 triage:
-	$(PY) -m killcount.run_triage --arm agent
+	@echo "Use TestGuard's investigate_survivor Copilot tool for restricted witness execution."
 
 charts:
 	$(PY) -m killcount.charts
 
 PACE ?= 1.2
+PROJECT ?= testguard.demo.json
+
+test:
+	$(PY) -m pytest tests -q
+
+sandbox:
+	$(PY) -m testguard sandbox-build
+
+legacy-report:
+	$(PY) -m killcount.report

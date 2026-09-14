@@ -1,0 +1,11 @@
+{
+  "name": "testguard-review-assets",
+  "private": true,
+  "description": "Microsoft Fluent icon assets for the TestGuard review workspace",
+  "scripts": {
+    "assets": "node scripts/copy-icons.mjs"
+  },
+  "dependencies": {
+    "@fluentui/svg-icons": "1.1.341"
+  }
+}

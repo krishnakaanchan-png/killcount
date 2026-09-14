@@ -18,7 +18,7 @@ from pathlib import Path
 from . import mutate, manifest
 
 ROOT = Path(__file__).resolve().parent.parent
-PYTHON = str(ROOT / ".venv" / "bin" / "python")
+PYTHON = sys.executable
 PYTEST_ARGS = ["-q", "--no-header", "-p", "no:cacheprovider"]
 
 

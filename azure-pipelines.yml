@@ -1,0 +1,35 @@
+trigger:
+  - main
+
+pr:
+  - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - checkout: self
+    persistCredentials: false
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.12'
+  - script: python -m pip install -e ".[dev,azure]"
+    displayName: Install TestGuard
+  - script: python -m ruff check testguard tests
+    displayName: Check Python diagnostics
+  - script: python -m pytest tests -q --junitxml=.build/unit-results.xml
+    displayName: Run evaluator regressions
+  - script: python -m testguard sandbox-build
+    displayName: Build restricted Microsoft-based runner
+  - script: python -m pytest tests/test_sandbox_integration.py -q --junitxml=.build/sandbox-results.xml
+    displayName: Verify execution isolation
+    env:
+      TESTGUARD_DOCKER_TESTS: '1'
+  - script: python -m killcount.verify_claims
+    displayName: Verify historical benchmark provenance
+  - task: PublishTestResults@2
+    condition: always()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: .build/*-results.xml
+      failTaskOnFailedTests: true

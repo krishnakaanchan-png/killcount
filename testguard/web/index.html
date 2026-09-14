@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>TestGuard | Evidence Review</title>
+  <link rel="icon" href="/static/icons/shield_checkmark_24_regular.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" type="module"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand"><img src="/static/icons/shield_checkmark_24_regular.svg" alt="" width="30" height="30"><span>TestGuard</span><span class="brand-label">Evidence Review</span></a>
+    <div class="top-actions"><span class="connection"><span class="dot"></span><span id="runner-status">Connecting</span></span><button id="new-run" class="primary" disabled><img src="/static/icons/add_24_regular.svg" alt="">New evaluation</button></div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Evaluations">
+      <div class="sidebar-heading"><h2>Evaluations</h2><button id="refresh" class="icon-button" title="Refresh evaluations" aria-label="Refresh evaluations"><img src="/static/icons/arrow_sync_24_regular.svg" alt=""></button></div>
+      <input id="run-search" type="search" placeholder="Find an evaluation" aria-label="Find an evaluation">
+      <div id="run-list" class="run-list"></div>
+      <div class="sidebar-footer"><div class="integration-label">Microsoft integrations</div><dl><dt>GitHub Copilot</dt><dd id="copilot-status">MCP tools</dd><dt>Azure OpenAI</dt><dd id="azure-status">Not configured</dd><dt>Execution</dt><dd id="isolation-status">Checking</dd></dl><button id="pilot" class="text-button">Pilot observations</button></div>
+    </aside>
+    <main id="main">
+      <div id="notice" role="status" class="notice" hidden></div>
+      <div id="empty" class="empty-state"><img src="/static/icons/document_24_regular.svg" width="48" height="48" alt=""><h1>No evaluation selected</h1><button id="empty-new" class="primary" disabled><img src="/static/icons/add_24_regular.svg" alt="">New evaluation</button></div>
+      <section id="evaluation" hidden>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">TestGuard</a><span aria-hidden="true">/</span><span>Evaluations</span><span aria-hidden="true">/</span><span id="breadcrumb-module" aria-current="page"></span></nav>
+        <div class="page-heading">
+          <div class="resource-heading"><img class="resource-icon" src="/static/icons/document_24_regular.svg" alt="" width="40" height="40"><div><h1 id="module-title"></h1><div class="eyebrow" id="run-label"></div></div></div>
+          <span id="decision" class="status"></span>
+        </div>
+        <div class="command-bar">
+          <div class="run-meta" id="run-meta"></div>
+          <div class="heading-actions"><label class="command-label" for="export-format">Export</label><select id="export-format" aria-label="Export format"><option value="markdown">Markdown</option><option value="json">JSON evidence</option><option value="sarif">SARIF</option><option value="suite">Test suite</option></select><button id="export" class="icon-button" title="Download selected format" aria-label="Download selected format"><img src="/static/icons/arrow_download_24_regular.svg" alt=""></button></div>
+        </div>
+        <div id="origin" class="origin"></div>
+        <div id="metrics" class="metrics"></div>
+        <nav class="tabs" aria-label="Evaluation views" role="tablist"><button class="tab active" role="tab" aria-selected="true" data-view="evidence"><img src="/static/icons/shield_checkmark_24_regular.svg" alt="">Evidence</button><button class="tab" role="tab" aria-selected="false" data-view="suite"><img src="/static/icons/code_24_regular.svg" alt="">Test suite</button><button class="tab" role="tab" aria-selected="false" data-view="trace"><img src="/static/icons/arrow_sync_24_regular.svg" alt="">Execution history</button><button class="tab" role="tab" aria-selected="false" data-view="scope"><img src="/static/icons/document_24_regular.svg" alt="">Scope &amp; provenance</button></nav>
+        <section id="view-evidence" class="view">
+          <div class="section-title"><h2>Contract &amp; change checks</h2><span id="contract-count" class="muted"></span></div>
+          <div id="contracts"></div>
+          <div class="section-title fault-heading"><h2>Fault evidence</h2><select id="fault-filter" aria-label="Filter fault evidence"><option value="all">All outcomes</option><option value="survived">Survived</option><option value="detected">Detected</option><option value="inconclusive">Inconclusive</option><option value="holdout">Held-out faults</option></select></div>
+          <div class="table-scroll"><table><thead><tr><th>Location</th><th>Introduced change</th><th>Partition</th><th>Outcome</th></tr></thead><tbody id="faults"></tbody></table></div>
+        </section>
+        <section id="view-suite" class="view" hidden><div class="suite-toolbar"><h2>Candidate suite</h2><div><button id="submit" class="secondary"><img src="/static/icons/play_24_regular.svg" alt="">Evaluate feedback</button><button id="finalize" class="primary"><img src="/static/icons/lock_closed_24_regular.svg" alt="">Lock &amp; finalize</button></div></div><label class="field-label" for="suite-editor">Python source</label><textarea id="suite-editor" spellcheck="false" class="code-editor"></textarea><details><summary>Changes from initial suite</summary><pre id="suite-diff"></pre></details><details><summary>Original module</summary><pre id="original-source"></pre></details></section>
+        <section id="view-trace" class="view" hidden><div class="section-title"><h2>Recorded execution</h2><span class="muted">Chronological event log</span></div><div id="trace"></div></section>
+        <section id="view-scope" class="view" hidden><h2>Evaluation provenance</h2><dl id="provenance" class="provenance"></dl><h2>Limits of this evidence</h2><ul id="limitations"></ul></section>
+      </section>
+    </main>
+  </div>
+  <dialog id="new-dialog"><form id="new-form"><div class="dialog-heading"><h2>New evaluation</h2><button type="button" class="icon-button close-dialog" title="Close" aria-label="Close"><img src="/static/icons/dismiss_24_regular.svg" alt=""></button></div><label>Input<select id="input-kind"><option value="project">Workspace project</option><option value="source">Python source</option></select></label><div id="project-fields"><label>Project JSON path<input id="project-path" value="testguard.demo.json" required></label></div><div id="source-fields" hidden><label>Module name<input id="new-module" placeholder="pagination"></label><label>Module source<textarea id="new-source" rows="8" spellcheck="false"></textarea></label></div><label>Submission budget<input id="budget" type="number" min="1" max="20" value="6" required></label><label>Initial pytest suite<textarea id="new-suite" rows="6" spellcheck="false"></textarea></label><p id="new-error" class="error" role="alert"></p><div class="dialog-actions"><button type="button" class="secondary close-dialog">Cancel</button><button type="submit" class="primary"><img src="/static/icons/add_24_regular.svg" alt="">Freeze evaluation</button></div></form></dialog>
+  <dialog id="review-dialog"><form id="review-form"><div class="dialog-heading"><h2>Review finding</h2><button type="button" class="icon-button close-dialog" title="Close" aria-label="Close"><img src="/static/icons/dismiss_24_regular.svg" alt=""></button></div><p id="review-title"></p><label>Reviewer<input id="reviewer" required maxlength="120" autocomplete="name"></label><label>Decision<select id="review-decision"><option value="accepted">Accept finding</option><option value="needs_changes">Request changes</option><option value="dismissed">Dismiss finding</option></select></label><label>Rationale<textarea id="review-comment" rows="4" required maxlength="4000"></textarea></label><p id="review-error" class="error" role="alert"></p><div class="dialog-actions"><button type="button" class="secondary close-dialog">Cancel</button><button type="submit" class="primary"><img src="/static/icons/checkmark_24_regular.svg" alt="">Record decision</button></div></form></dialog>
+  <dialog id="pilot-dialog"><div class="dialog-heading"><h2>Pilot observations</h2><button class="icon-button close-dialog" title="Close" aria-label="Close"><img src="/static/icons/dismiss_24_regular.svg" alt=""></button></div><dl id="pilot-data" class="provenance"></dl><p id="pilot-note" class="muted"></p></dialog>
+  <dialog id="lock-dialog"><form method="dialog"><div class="dialog-heading"><h2>Finalize this suite?</h2></div><p>The suite will be locked before held-out evaluation. Further agent feedback for this run will be closed.</p><div class="dialog-actions"><button value="cancel" class="secondary">Cancel</button><button value="confirm" class="primary"><img src="/static/icons/lock_closed_24_regular.svg" alt="">Lock &amp; finalize</button></div></form></dialog>
+</body>
+</html>

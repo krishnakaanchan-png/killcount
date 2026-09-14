@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "testguard-evals"
+version = "0.2.0"
+description = "Two-sided evaluation of AI-generated tests with Microsoft Foundry and GitHub Copilot"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=2.0,<3",
+    "azure-identity>=1.19,<2",
+    "mcp>=1.12,<2",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.34,<1",
+    "httpx>=0.28,<1",
+    "pytest>=8.4,<10",
+    "coverage>=7.10,<8",
+    "python-dotenv>=1,<2",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.9,<1", "playwright>=1.50,<2"]
+azure-monitor = ["azure-monitor-opentelemetry>=1.6,<2"]
+azure = ["azure-storage-blob>=12.24,<13", "azure-monitor-opentelemetry>=1.6,<2"]
+video = ["pillow>=11,<13", "imageio-ffmpeg>=0.6,<1", "playwright>=1.50,<2"]
+
+[project.scripts]
+testguard = "testguard.cli:main"
+testguard-mcp = "testguard.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["testguard*", "killcount*"]
+
+[tool.setuptools.package-data]
+testguard = ["web/*", "web/icons/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["docker: requires the TestGuard sandbox image"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]

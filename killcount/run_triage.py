@@ -47,4 +47,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit("Use TestGuard's investigate_survivor Copilot tool for sandboxed witness checks.")

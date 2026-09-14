@@ -86,4 +86,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit("Use python -m testguard generate PROJECT.json --allow-code-upload. Legacy results are preserved read-only.")

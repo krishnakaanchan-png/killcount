@@ -1,0 +1,25 @@
+{
+  "module": "pagination",
+  "source_path": "targets/pagination.py",
+  "suite_path": "examples/bug_preserving_suite.py",
+  "source_revision": "curated-demo-v1",
+  "origin": "Synthetic demonstration derived from the original frozen corpus; not a customer outcome or Azure model run",
+  "seed": "testguard-demo-v1",
+  "holdout_fraction": 0.25,
+  "max_mutants": 36,
+  "minimum_detection": 0.8,
+  "variants": [
+    {
+      "id": "pagination-ceiling-fix",
+      "kind": "fix",
+      "source_path": "targets_fixed/pagination.py",
+      "contract_test_path": "examples/pagination_contract.py",
+      "requirement": "Twenty items displayed ten per page require two pages, with no extra empty page. Zero items retain one empty page.",
+      "authority": "Curated benchmark pagination arithmetic contract; see docs/planted_bugs.md",
+      "reviewer": "Demo fixture curator (not a customer approval)",
+      "review": "approved",
+      "reason": "The accepted arithmetic expectation is confirmed by an executable boundary example.",
+      "partition": "feedback"
+    }
+  ]
+}

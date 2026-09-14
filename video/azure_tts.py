@@ -11,7 +11,7 @@ import re
 import urllib.error
 import urllib.request
 from pathlib import Path
-from xml.sax.saxutils import escape
+from xml.sax.saxutils import escape, quoteattr
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_VOICE = os.environ.get("AZURE_SPEECH_VOICE", "en-IN-RehaanNeural")
@@ -37,10 +37,12 @@ def _creds() -> tuple[str, str]:
     region = os.environ.get("AZURE_SPEECH_REGION", "").strip()
     if not key or not region:
         raise SystemExit(
-            "Azure Speech is not configured. Add these to killcount/.env:\n"
+            "Azure Speech is not configured. Set these in your untracked .env:\n"
             "  AZURE_SPEECH_KEY=<your key>\n"
             "  AZURE_SPEECH_REGION=<e.g. centralindia, eastus>"
         )
+    if not re.fullmatch(r"[a-z0-9-]+", region):
+        raise ValueError("Azure Speech region must be a region name, not a URL")
     return key, region
 
 
@@ -61,13 +63,13 @@ def build_ssml(text: str, voice: str, rate: str = "-3%", pitch: str = "0%",
     """Sentence-level breaks make a long read sound paced rather than recited."""
     sentences = [s.strip() for s in re.split(r"(?<=[.?!])\s+", text.strip()) if s.strip()]
     body = f'<break time="{break_ms}ms"/>'.join(escape(s) for s in sentences)
-    inner = f'<prosody rate="{rate}" pitch="{pitch}">{body}</prosody>'
+    inner = f'<prosody rate={quoteattr(rate)} pitch={quoteattr(pitch)}>{body}</prosody>'
     if style:
-        inner = f'<mstts:express-as style="{style}" styledegree="1">{inner}</mstts:express-as>'
+        inner = f'<mstts:express-as style={quoteattr(style)} styledegree="1">{inner}</mstts:express-as>'
     return (
         '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" '
         'xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="en-IN">'
-        f'<voice name="{voice}">{inner}</voice></speak>'
+        f'<voice name={quoteattr(voice)}>{inner}</voice></speak>'
     )
 
 
@@ -103,7 +105,7 @@ def synthesize(text: str, out: Path, voice: str = DEFAULT_VOICE, rate: str = "-3
             "Ocp-Apim-Subscription-Key": key,
             "Content-Type": "application/ssml+xml",
             "X-Microsoft-OutputFormat": FORMAT,
-            "User-Agent": "killcount",
+            "User-Agent": "TestGuard",
         },
     )
     audio = _post(req.full_url, dict(req.headers), ssml.encode("utf-8"))

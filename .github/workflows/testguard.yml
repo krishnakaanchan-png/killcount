@@ -1,0 +1,51 @@
+name: TestGuard Verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e ".[dev,azure]"
+      - run: python -m ruff check testguard tests
+      - run: python -m pytest tests -q --junitxml=.build/unit-results.xml
+      - run: python -m killcount.verify_claims
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regression-${{ matrix.os }}
+          path: .build/unit-results.xml
+  isolated-execution:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m testguard sandbox-build
+      - run: python -m pytest tests/test_sandbox_integration.py -q --junitxml=.build/sandbox-results.xml
+        env:
+          TESTGUARD_DOCKER_TESTS: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sandbox-results
+          path: .build/sandbox-results.xml

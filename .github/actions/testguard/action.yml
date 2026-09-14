@@ -1,0 +1,39 @@
+name: TestGuard Evidence Gate
+description: Evaluate AI-generated Python tests without hiding rejection of valid fixes
+inputs:
+  project:
+    description: Reviewed project configuration inside the checked-out workspace
+    required: true
+  suite:
+    description: Candidate pytest file inside the workspace
+    required: true
+outputs:
+  run_id:
+    description: Frozen evaluation run ID
+    value: ${{ steps.evaluate.outputs.run_id }}
+  decision:
+    description: Independent policy decision
+    value: ${{ steps.evaluate.outputs.decision }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - shell: bash
+      env:
+        TESTGUARD_ACTION_ROOT: ${{ github.action_path }}/../../..
+      run: python -m pip install -e "$TESTGUARD_ACTION_ROOT"
+    - shell: bash
+      run: python -m testguard sandbox-build
+    - id: evaluate
+      shell: bash
+      env:
+        TESTGUARD_PROJECT: ${{ inputs.project }}
+        TESTGUARD_SUITE: ${{ inputs.suite }}
+      run: python -m testguard ci "$TESTGUARD_PROJECT" --suite "$TESTGUARD_SUITE"
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: testguard-evidence-${{ github.run_id }}-${{ github.job }}
+        path: .build/testguard/

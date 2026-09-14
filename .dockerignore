@@ -1,0 +1,11 @@
+.git
+.venv
+.env*
+.testguard
+**/__pycache__
+runs
+trajectories
+video
+node_modules
+*.pem
+*.key

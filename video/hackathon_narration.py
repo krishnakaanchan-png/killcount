@@ -1,0 +1,28 @@
+"""A 112-second TestGuard demonstration with explicit evidence disclosures."""
+
+SEGMENTS = [
+    {"id": "01_customer", "seconds": 16, "screen": "blocked",
+     "title": "Passing tests. The wrong behavior.",
+     "caption": "TestGuard | Evidence for engineers reviewing AI-generated tests",
+     "text": "An engineer inherits Python code and asks an AI to write tests. They pass. But would they catch a defect? And could those passing tests actually prevent the engineer from fixing one?"},
+    {"id": "02_detection", "seconds": 18, "screen": "faults",
+     "title": "Check what the tests actually detect",
+     "caption": "Real restricted-container execution | Curated demonstration",
+     "text": "TestGuard introduces small faults and executes the suite against each one. Survivors identify behavior the tests missed. Feedback and final evaluation use separate frozen fault sets. The suite is locked before final results are revealed."},
+    {"id": "03_contract", "seconds": 23, "screen": "contract",
+     "title": "A higher score cannot excuse a preserved bug",
+     "caption": "Twenty items, ten per page: the confirmed requirement is two pages",
+     "text": "Here is the more important check. This suite accepts the original pagination bug, but rejects the reviewed correction. TestGuard shows the requirement, the regression example, and both execution results. It blocks the suite instead of hiding this conflict inside an average score."},
+    {"id": "04_review", "seconds": 20, "screen": "reviewed",
+     "title": "Accept the fix. Keep the remaining gaps visible.",
+     "caption": "Separate fault detection, change acceptance, and unresolved evidence",
+     "text": "The reviewed suite accepts the correction. Its held-out fault detection still needs work, and TestGuard says so. An engineer can inspect the assertions, review each finding, and download the evidence. Human approval never rewrites the measured result."},
+    {"id": "05_microsoft", "seconds": 20, "screen": "suite",
+     "title": "Built for the Microsoft engineering workflow",
+     "caption": "GitHub Copilot | Azure OpenAI | Microsoft Entra | Foundry evaluator adapter",
+     "text": "Copilot can use TestGuard through its MCP tools. New model generation is wired to Azure OpenAI with Microsoft Entra authentication. GitHub and Azure pipelines consume the same evidence. A Foundry adapter reads finalized results from private Azure storage."},
+    {"id": "06_scope", "seconds": 15, "screen": "scope",
+     "title": "Evidence an engineer can act on",
+     "caption": "Curated local execution, not a live Azure generation run | Synthetic Microsoft Speech narration",
+     "text": "This demonstration uses curated suites and real local execution, not customer outcomes or a live Azure model run. TestGuard helps engineers see which tests protect their code, and which ones protect a bug."},
+]

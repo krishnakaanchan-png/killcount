@@ -1,4 +1,170 @@
-# killcount
+# TestGuard
+
+**A specialized, two-sided evaluator for AI-generated tests, extending GitHub Copilot and Microsoft Foundry.**
+
+TestGuard checks both sides of test quality: whether tests detect faults, and whether they
+reject independently reviewed fixes or refactors. Its primary customer is the engineer
+reviewing AI-generated tests before changing an existing Python module.
+
+Test generation, mutation testing, CI gates, and evaluation dashboards already exist. TestGuard's
+contribution is their application to a specific review decision: **does this suite catch defects
+without preserving a known bug or rejecting a reviewed correct change?** These dimensions remain
+separate; a high mutation score cannot cancel out a confirmed contract conflict.
+
+## Relationship To Existing Products
+
+| Existing capability | What TestGuard adds |
+|---|---|
+| [GitHub Copilot testing for .NET](https://learn.microsoft.com/visualstudio/test/github-copilot-test-dotnet-overview?view=visualstudio) generates, builds, runs, and improves C# tests. | A separate assessment of test artifacts. The current Python implementation is not a replacement for, or a benchmark against, the native C# product. |
+| [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/custom-evaluators) provides general and custom evaluation infrastructure. | Domain-specific executable evidence that can be consumed through the Foundry evaluator adapter. |
+| [Azure Test Plans and Pipelines](https://learn.microsoft.com/azure/devops/test/automated-testing-overview?view=azure-devops) manage tests, execution, requirements traceability, and analytics. | An additional evidence gate, rather than a replacement for test management. |
+| [Stryker.NET](https://learn.microsoft.com/dotnet/core/testing/mutation-testing) performs mutation testing and supports CI thresholds. It is third-party open source documented by Microsoft. | Reviewed positive-change checks and independent contract findings alongside mutation results. TestGuard's Python mutation engine is not Stryker and is not itself a novel testing technique. |
+
+The differentiation is the combined review workflow, not a claim that no related product or internal
+Microsoft project exists. See [the comparison protocol](docs/WORKFLOWS.md#compare-recorded-copilot-suites).
+
+## Start Here
+
+Python 3.11+ and Docker Desktop with Linux containers are required. The review demo needs
+no model credentials. These commands work in a VS Code terminal using the selected project
+virtual environment; on Windows, use `.venv/Scripts/python.exe` until that environment is selected.
+
+```powershell
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -e ".[dev,azure]"
+.venv/Scripts/python.exe -m testguard sandbox-build
+.venv/Scripts/python.exe -m testguard demo
+.venv/Scripts/python.exe -m testguard serve
+```
+
+Open **http://127.0.0.1:8765**. The two demo runs contain fresh container execution of curated
+suites, not a replay of an Azure model run and not a customer outcome. The reviewed suite
+accepts the known fix but can still require review for undetected faults. That distinction
+is intentional. Policy thresholds are frozen before evaluation; the demo does not lower them
+to produce a green badge.
+
+On Linux/macOS, replace `.venv/Scripts/python.exe` with `.venv/bin/python`.
+
+## What Is Implemented
+
+- **Two-sided evaluation:** independent fault detection, approved-change rejection, and unresolved-contract results.
+- **Restricted execution:** non-root Docker workers with no network, no inherited model credentials, read-only input,
+  dropped capabilities, and CPU, memory, process, and time limits. Local execution requires explicit trusted-code consent.
+- **Held-out evaluation:** deterministic partitions grouped by source line; agent tools only expose the feedback partition.
+  Finalization locks the suite before revealing held-out outcomes. This is a tool-interface boundary, not a defense
+  against an agent with unrestricted access to the host filesystem.
+- **Contract evidence:** executable witnesses, reviewed authority and rationale, separately stored regression tests,
+  Azure-generated proposals that remain pending until an explicit human approval.
+- **Copilot tools:** stdio MCP configuration in `.vscode/mcp.json`; no approval or finalization tools are exposed to the agent.
+- **Azure generation:** Azure OpenAI v1, Microsoft Entra authentication, strict budgets, baseline/control/coverage/mutation/TestGuard arms.
+- **Review workspace:** evidence, source and suite diff, history, provenance, downloads, and append-only reviewer decisions.
+- **CI and cloud:** CLI policy exits, Markdown and SARIF exports, GitHub Actions, Azure Pipelines, private Blob evidence,
+  an authenticated Foundry endpoint adapter, Container Apps Bicep, and optional metadata-only Azure Monitor tracing.
+- **Research workflows:** repeated multi-deployment comparisons, project-cluster intervals, historical-fix import,
+  and pilot observation exports. No pilot or real-world benefit is claimed until actual reviewers provide evidence.
+- **Recorded-suite comparisons:** import suites from existing Copilot workflows, retain generator and model provenance,
+  reject mismatched source revisions, and show mutation-only policy beside the two-sided decision without model calls.
+
+## Microsoft Stack
+
+| Component | Technology | State |
+|---|---|---|
+| Engineer workflow | VS Code + GitHub Copilot MCP | Local tools implemented and tested |
+| Generation and contract proposals | Azure OpenAI in Microsoft Foundry | Azure-only SDK integration; requires your deployment |
+| Authentication | Microsoft Entra ID / managed identity | Default for Azure services |
+| Execution image | Microsoft Container Registry Python base | Restricted local Docker worker |
+| Review icons | Microsoft Fluent System Icons | Locally bundled |
+| CI | GitHub Actions + Azure Pipelines | Workflow definitions included |
+| Published evidence | Azure Blob Storage | Entra-authenticated publisher and reader |
+| Foundry evaluator hosting | Azure Container Apps | Bicep and endpoint adapter; deployment/registration are operator steps |
+| Observability | Azure Monitor OpenTelemetry | Opt-in, aggregate metadata only |
+| Narration | Azure Speech or Windows Speech | Microsoft-only narration path |
+
+The `openai` Python package is the client library recommended by Microsoft for **Azure OpenAI**.
+No call falls back to the public OpenAI or Anthropic endpoints. Third-party open-source foundations
+such as Python, pytest, Docker, and FastAPI remain dependencies; Microsoft services are not substitutes
+for those libraries.
+
+## Your Module
+
+Copy the structure of `testguard.demo.json`, point it at a self-contained Python module and its pytest
+suite, and add reviewed variants when available. All referenced files must remain within the workspace.
+
+```powershell
+python -m testguard evaluate testguard.demo.json
+python -m testguard report RUN_ID --format sarif --out .build/evidence.sarif
+python -m testguard check RUN_ID
+```
+
+`check` exits zero only for finalized, isolated evidence meeting every configured dimension. The input
+is single-module Python with pytest and the standard library, not arbitrary multi-package repositories.
+Reference fixes are scoped reviewer judgments supported by executions, never a proof of equivalence.
+
+For Copilot, enable the `testguard` MCP server in VS Code and ask it to start the project, submit tests,
+and investigate survivors. Finalize the selected suite yourself with `python -m testguard finalize RUN_ID --suite FILE`.
+
+## Azure Setup
+
+Set `AZURE_OPENAI_ENDPOINT` and `AZURE_OPENAI_DEPLOYMENT` in an untracked `.env` or your environment.
+Authenticate using `az login` or managed identity with the required Azure OpenAI data-plane role.
+Do not paste credentials into chat. Key-based development authentication is optional, not the default.
+
+```powershell
+python -m testguard doctor
+python -m testguard doctor --probe
+python -m testguard generate testguard.demo.json --arm testguard --budget 6 --allow-code-upload
+python -m testguard benchmark examples/benchmark.json --repeats 3 --allow-code-upload
+```
+
+Generation explicitly requires approval to upload source. Costs remain unknown until the deployment's
+token rates are configured. Azure runs are stored separately from the original benchmark.
+
+## Compare Existing Suites
+
+The comparison command evaluates recorded artifacts; it does not invoke their declared generators.
+This allows a practical Copilot agent-mode baseline rather than relying only on one-shot generation.
+
+```powershell
+python -m testguard compare-suites examples/recorded-comparison.json --validate-only
+python -m testguard compare-suites examples/recorded-comparison.json
+```
+
+The runnable example uses one archived Claude-generated suite and two curated development fixtures.
+It is **not a live Copilot or Stryker.NET benchmark**. All candidate suites face the same source,
+reviewed fix and frozen fault set. Their historical access to faults is recorded as exposed, so
+the held-out partition provides diagnostic measurements, not an unseen-generalization claim.
+
+Each comparison snapshots its inputs before execution and writes JSON and Markdown results under
+`.testguard/comparisons/`. Real Copilot comparisons require actual recorded suites, product/model
+identities when available, generation budgets, and unexposed evaluation cases. Native C# comparisons
+remain outside the supported Python scope.
+
+See [the workflow guide](docs/WORKFLOWS.md), [Azure deployment](docs/AZURE.md),
+[security boundaries](SECURITY.md), and [submission guide](docs/HACKATHON.md).
+
+## Verification
+
+```powershell
+python -m pytest tests -q
+python -m ruff check testguard tests
+$env:TESTGUARD_DOCKER_TESTS = "1"
+python -m pytest tests/test_sandbox_integration.py -q
+python -m killcount.verify_claims
+```
+
+The last command checks historical run numbers and frozen targets. It is not a verification of new
+Azure results. The original `killcount` package is retained for mutation generation and historical
+reporting; its legacy cloud-generation commands are retired.
+
+## Historical Benchmark: Original Killcount Experiment
+
+**Everything below describes the original Claude-based experiment and its previous competition context.**
+Its numbers, suite artifacts, model traces, and source corpus have not been relabeled as Microsoft model
+results. Some original prose makes stronger claims than the evidence warrants: unsuccessful witness search
+is not proof of equivalence; the adjusted 633-fault denominator is exploratory; iterations differ by aggregation;
+and temporary directories were not a security sandbox. TestGuard uses the stricter boundaries described above.
+
+---
 
 Test suites written by an agent that is made to prove its tests actually work.
 

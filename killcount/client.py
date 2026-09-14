@@ -14,7 +14,6 @@ import os
 from dataclasses import dataclass, asdict
 from pathlib import Path
 
-import anthropic
 
 def _load_dotenv() -> None:
     """Read .env into the environment without adding a dependency.
@@ -55,20 +54,13 @@ class Capabilities:
         return asdict(self)
 
 
-def make_client() -> anthropic.Anthropic:
-    """Build a client from the environment.
-
-    KILLCOUNT_BASE_URL wins over ANTHROPIC_BASE_URL, so a router can be used
-    without disturbing anything else on the machine.
-    """
-    base_url = os.environ.get("KILLCOUNT_BASE_URL") or os.environ.get("ANTHROPIC_BASE_URL")
-    api_key = os.environ.get("KILLCOUNT_API_KEY") or os.environ.get("ANTHROPIC_API_KEY")
-    kwargs = {}
-    if base_url:
-        kwargs["base_url"] = base_url
-    if api_key:
-        kwargs["api_key"] = api_key
-    return anthropic.Anthropic(**kwargs)
+def make_client():
+    """Historical generator entry point, retained for source compatibility only."""
+    raise RuntimeError(
+        "Legacy model generation is retired. Use python -m testguard generate PROJECT.json "
+        "--allow-code-upload with an approved Microsoft Azure OpenAI deployment. "
+        "Recorded historical reports remain available through python -m killcount.report."
+    )
 
 
 PING = [{"role": "user", "content": "Reply with the single word: ok"}]
@@ -159,4 +151,4 @@ def load_or_probe(model: str = DEFAULT_MODEL, refresh: bool = False) -> Capabili
 
 if __name__ == "__main__":
     import sys
-    load_or_probe(sys.argv[1] if len(sys.argv) > 1 else DEFAULT_MODEL, refresh=True)
+    sys.exit("Use python -m testguard doctor --probe for Microsoft Azure OpenAI.")

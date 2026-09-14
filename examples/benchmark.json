@@ -1,0 +1,5 @@
+{
+  "seed": "testguard-comparison-v1",
+  "projects": ["../testguard.demo.json"],
+  "scope": "One curated development case. Add reviewed historical projects before making generalization claims."
+}

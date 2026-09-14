@@ -1,5 +1,15 @@
 # Reproduction guide
 
+## Current TestGuard Version
+
+For the Microsoft-based TestGuard implementation, follow the root README and
+[TestGuard workflows](docs/WORKFLOWS.md). New commands begin with `python -m testguard`.
+New generation uses Azure OpenAI; the legacy model-generation entry points are retired.
+The original target modules, manifest, suites and trajectories remain unchanged.
+
+The rest of this document is the historical reproduction guide for the original Claude
+experiment. Its commands and pricing are not current TestGuard setup instructions.
+
 Written for someone starting from a clean machine with nothing installed but
 Python and git.
 

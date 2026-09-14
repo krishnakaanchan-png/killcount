@@ -5,3 +5,14 @@ __pycache__/
 .pytest_cache/
 eval/capabilities.json
 .DS_Store
+.build/
+.testguard/
+*.egg-info/
+dist/
+build/
+.coverage
+htmlcov/
+node_modules/
+test-results/
+video/testguard/
+video/testguard_hackathon.mp4

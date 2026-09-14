@@ -1,4 +1,46 @@
-# Walkthrough video
+# TestGuard Submission Video
+
+The current two-minute build is `testguard_hackathon.mp4`. The verified local build is
+**112.05 seconds**, 1920x1080, 24 fps, with offline Windows Speech narration and screenshots
+of actual restricted-container evaluation. It is a curated demonstration, not a live Azure
+generation run or evidence of customer adoption. Disclose the synthetic narration.
+
+Generated media is ignored by git. The source script and build tools are tracked. Start
+the TestGuard review app and populate its curated demo before rebuilding:
+
+```powershell
+python -m pip install -e ".[video]"
+python -m testguard demo
+python -m testguard serve
+```
+
+In another VS Code terminal on Windows, with Microsoft Edge installed:
+
+```powershell
+./video/build_hackathon.ps1
+```
+
+This captures the actual review UI, uses Windows SAPI for offline narration, assembles the
+H.264/AAC video, checks the decoded duration against the 120-second limit, and writes
+`video/testguard/verification.json`. The Windows build uses the system Segoe UI font.
+
+For higher-quality Azure Speech narration, configure an approved Speech resource in `.env`
+and run these instead (the second command makes a cloud call):
+
+```powershell
+python -m video.hackathon --prepare
+python -m video.hackathon --azure
+```
+
+The title/caption/script data is in `hackathon_narration.py`. Planned duration must remain
+at most 115 seconds, leaving a margin for the submission's two-minute limit. Voice segments
+that need excessive speedup are rejected, not silently cut off. The default script does not
+claim Azure results or pilot outcomes that have not been measured.
+
+## Historical Walkthrough
+
+Everything below describes the original competition video, not the Microsoft submission.
+It is preserved for provenance and exceeds the current two-minute limit.
 
 `killcount_walkthrough.mp4` — 3:53, 1920x1080, under the five minute limit.
 
